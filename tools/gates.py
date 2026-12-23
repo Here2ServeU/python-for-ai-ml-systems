@@ -11,7 +11,7 @@ problems = []
 
 MUST_HAVE = """README.md START-HERE.md LEARN-TOGETHER.md COURSE_MAP.md PROGRESS.md GLOSSARY.md CHANGELOG.md LICENSE
 SECURITY.md Makefile course.py requirements.txt .env.example .gitignore docs/EXPLAINER.md docs/CAPSTONE.md docs/REVIEW.md
-docs/VERSIONS.md docs/FIRST-TIMER-TEST.md projects/README.md solutions/README.md""".split()
+docs/VERSIONS.md projects/README.md solutions/README.md""".split()
 problems += [f"missing: {name}" for name in MUST_HAVE if not (ROOT / name).exists()]
 
 HEADINGS = ["## The story", "## New words", "## Break it, then fix it", "## Lab", "## Checkpoint",

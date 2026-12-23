@@ -22,6 +22,8 @@ It has **6 lessons and 120 minutes**: 20 + 20 + 20 + 25 + 20 + 15. Setup is outs
 - **The Lesson 3 lab has a half-done file now.** Writing it from a blank page is the "Want more?" step.
 - **The old pet card lab**, which asks for a name and an age, is now project 6.
 - **Lesson numbers are 1 to 6** in every command, like `python course.py my-check 4`.
+- **Removed:** the old `module-00` to `module-03` redirect pages, `setup/doctor.sh` and `setup/ready.sh` (use the `python`
+  commands), and an empty test log in `docs/`.
 - **The data, the model and the scores did not change:** 1,000 pets, 27 blank ages, F1 0.455.
 
 **Already started?** Your files in `my-work/` are safe. `clean_pets.py` still counts for Lesson 3. The other labs
