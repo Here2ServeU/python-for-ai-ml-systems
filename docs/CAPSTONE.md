@@ -7,7 +7,7 @@ You need at least 100 rows, and one yes/no column to guess.
 - [ ] **Read the list:** a script counts the total, blank and bad rows, and writes `report.json`.
 - [ ] **One clear sentence** when the file is missing.
 - [ ] **Three piles**, with a pinned seed.
-- [ ] **A fair score:** F1 on the validation pile, next to the F1 of a model that always says no.
+- [ ] **A fair score:** F1 on the validation pile, next to the F1 of a model that always says no, and of a second model.
 - [ ] **The meter:** the cost of one AI call that explains your result.
 - [ ] **The counter:** a `/predict` endpoint that refuses a bad order.
 - [ ] **Two tests:** a good order and a bad one.

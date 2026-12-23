@@ -11,21 +11,25 @@ problems = []
 
 MUST_HAVE = """README.md START-HERE.md LEARN-TOGETHER.md COURSE_MAP.md PROGRESS.md GLOSSARY.md CHANGELOG.md LICENSE
 SECURITY.md Makefile course.py requirements.txt .env.example .gitignore docs/EXPLAINER.md docs/CAPSTONE.md docs/REVIEW.md
-docs/VERSIONS.md docs/FIRST-TIMER-TEST.md projects/README.md solutions/README.md""".split()
+docs/VERSIONS.md projects/README.md solutions/README.md""".split()
 problems += [f"missing: {name}" for name in MUST_HAVE if not (ROOT / name).exists()]
 
-HEADINGS = ["## The story", "## The three steps", "## New words", "## Break it, then fix it", "## Lab", "## Checkpoint",
+HEADINGS = ["## The story", "## New words", "## Break it, then fix it", "## Lab", "## Checkpoint",
             "## Stuck?", "## Self-check", "## Teach it back", "## Your win"]
-for lesson in sorted(ROOT.glob("stage-*/lesson-*/README.md")):
+for lesson in sorted(ROOT.glob("lesson-*/README.md")):
     text, name = lesson.read_text(encoding="utf-8"), lesson.parent.name
     places = [text.find("\n" + heading) for heading in HEADINGS]
     if -1 in places or places != sorted(places):
         problems.append(f"{name}: a section is missing or out of order")
     if "> **Core idea:**" not in text:
         problems.append(f"{name}: no core idea")
+    if "**Your station:**" not in text:
+        problems.append(f"{name}: doesn't name its station on the one picture")
+    if "typed exactly as written, from the course folder" not in text:
+        problems.append(f"{name}: doesn't say where the commands run")
     words = text.split("## New words")[1].split("\n## ")[0]
-    if len(re.findall(r"^\| \*\*", words, re.M)) > 5:
-        problems.append(f"{name}: more than 5 new words")
+    if len(re.findall(r"^\| \*\*", words, re.M)) > 3:
+        problems.append(f"{name}: more than 3 new words")
     if not (ROOT / "solutions" / name).is_dir():
         problems.append(f"{name}: no sample answer")
 

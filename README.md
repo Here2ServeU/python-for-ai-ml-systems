@@ -6,59 +6,72 @@ A hands-on course by **Emmanuel Naweji** · Transformed 2 Succeed (T2S). Plain, 
 
 ## Start here
 
-1. **Watch one setup video.** It installs Git, Python and VS Code: **[Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0)** · **[Windows](https://www.youtube.com/watch?v=f091sbQSv7I)**
-2. Follow **[START-HERE.md](START-HERE.md)** to download the course.
-3. Open **[Lesson 1.1](stage-1/lesson-1-1/README.md)**.
+You need no IT experience. Never opened a terminal? Good, you're who this is for.
+
+1. **Watch the setup video for your computer.** Only that one. Pause when you need to, and type along.
+   - Mac: [Install Git, Python and VS Code on a Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) <!-- TODO: swap in Emmanuel's own T2S Mac video -->
+   - Windows: [Install Git, Python and VS Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) <!-- TODO: swap in Emmanuel's own T2S Windows video -->
+2. Follow **[START-HERE.md](START-HERE.md)**. You'll meet the terminal, and download the course.
+3. Open **[Lesson 1](lesson-01-talk-to-the-computer/README.md)**. Your name is on the screen in 3 minutes.
 
 New to the idea? Read the [one-page explainer](docs/EXPLAINER.md) first.
 
 ## The promise
 
 > By the end, you write a clean Python script, run and fairly judge a real model, serve it with FastAPI and tests,
-> and pass `make ready` to enter DevOps.
+> and pass the `ready` check to enter DevOps.
 
 ## The one picture
 
-**The Pet Shelter Helper is an assembly line.** The last lesson adds a counter, so other programs can order from it.
+**The Pet Shelter Helper is an assembly line.** Each lesson builds one station.
 
 | Station | What happens | Lesson |
 |---|---|:-:|
-| **1. Read the list** | 1,000 pets go in. 27 have no age, and we say so | 2.1 |
-| **2. Guess who is next** | A model guesses who gets adopted soon, and gets a fair score | 2.2 |
-| **3. Check the meter** | We count what an AI call costs before we make one | 2.2 |
-| **The counter** | One order in, one answer out | 3.1 |
+| **1. Write a card** | One pet's facts go on one card | 1 |
+| **2. Sort the cards** | Puppy or adult? A loop does the whole room | 2 |
+| **3. Read the list** | 1,000 pets go in. 27 have no age, and we say so | 3 |
+| **4. Guess, and check the meter** | A model guesses who gets adopted soon, and gets a fair score. We price an AI call before we make one | 4 |
+| **5. Open the counter** | One order in, one answer out | 5 |
+| **6. Pack it** | The whole line runs on any computer | 6 |
 
-## The journey: 3 stages, 5 lessons, 120 minutes
+## The journey: 6 lessons, 120 minutes
 
 | Lesson | Title | Core idea | You make | Time |
 |:-:|---|---|---|:-:|
-| | **Stage 1: Foundations & Reproducible Python** | | | **45 min** |
-| 1.1 | [Python That Runs Anywhere](stage-1/lesson-1-1/README.md) | *Box it, pin it, rebuild it.* | A box you can rebuild | 25 min |
-| 1.2 | [Playground & Setup](stage-1/lesson-1-2/README.md) | *Type it. Run it. Read it.* | A pet card program | 20 min |
-| | **Stage 2: Data, Models & Evaluation** | | | **50 min** |
-| 2.1 | [Data, Scripts & Clean Code](stage-2/lesson-2-1/README.md) | *Bad data in, bad answers out.* | `report.json` | 25 min |
-| 2.2 | [Running & Judging a Real Model](stage-2/lesson-2-2/README.md) | *Don't trust the Desert Forecaster.* | `metrics.json` and `summary.md` | 25 min |
-| | **Stage 3: Serving, Testing & make ready** | | | **25 min** |
-| 3.1 | [Serve It, Test It, make ready](stage-3/lesson-3-1/README.md) | *One order in, one answer out.* | A tested API | 25 min |
+| 1 | [Talk to the Computer](lesson-01-talk-to-the-computer/README.md) | *A variable is a labeled box.* | A pet card | 20 min |
+| 2 | [Decide and Repeat](lesson-02-decide-and-repeat/README.md) | *A loop repeats. A dictionary labels.* | A puppy counter | 20 min |
+| 3 | [Recipes and Files](lesson-03-recipes-and-files/README.md) | *Bad data in, bad answers out.* | `report.json` | 20 min |
+| 4 | [Guess, Then Judge Fairly](lesson-04-guess-then-judge-fairly/README.md) | *Don't trust the Desert Forecaster.* | `metrics.json` and `summary.md` | 25 min |
+| 5 | [Open the Counter](lesson-05-open-the-counter/README.md) | *One order in, one answer out.* | A tested API | 20 min |
+| 6 | [Pack It and Prove It](lesson-06-pack-it-and-prove-it/README.md) | *Box it, pin it, rebuild it.* | A box you can rebuild | 15 min |
 
-Setup time is separate. Tick each lesson off in [PROGRESS.md](PROGRESS.md).
+**20 + 20 + 20 + 25 + 20 + 15 = 120 minutes.** Setup and the Terminal Bridge are outside the clock.
+Tick each lesson off in [PROGRESS.md](PROGRESS.md).
+
+## What this course is, and isn't
+
+This course does not teach all of Python. It teaches the Python that AI/ML systems work uses every day.
+
+**Not yet:** classes in depth, decorators, generators, async, deep pandas and NumPy, building a model's math from scratch,
+containers, pipelines, and putting it in the cloud. You'll see a class and a decorator in Lesson 5, but only to use them.
 
 ## What you'll be able to do
 
-| By the end, you can | You'll see | Not in this course |
-|---|---|---|
-| Rebuild a project's box with exact versions | Why 77% right can be useless | Saving a model (next, in DevOps) |
-| Write a small, clean Python script | What an AI call costs | Containers and pipelines (DevOps) |
-| Judge a model with F1 | FastAPI's test page | Putting it on the internet (Cloud) |
-| Serve a model, and test it | | Live AI calls (LLMs) |
+| By the end, you can | You'll also see |
+|---|---|
+| Write a small, clean Python script | Why 77% right can be useless |
+| Read a data file, and report what's missing | What an AI call costs |
+| Judge two models with F1, and pick one | FastAPI's test page |
+| Serve a model, and test it | |
+| Rebuild a project's box with exact versions | |
 
 ## Check your work
 
-| Command | Windows, or no `make` | What it tells you |
+| Command | Shortcut, if you have `make` | What it tells you |
 |---|---|---|
-| `make check` | `python course.py check` | Does the course work on this computer? |
-| `make my-check` | `python course.py my-check` | A score for your own work, with hints |
-| `make ready` | `python course.py ready` | Are you ready for the next course? |
+| `python course.py my-check` | `make my-check` | A score for your own work, with hints |
+| `python course.py ready` | `make ready` | Are you ready for the next course? |
+| `python course.py check` | `make check` | Does the course work on this computer? |
 
 You save your files in [my-work/](my-work/README.md). Try each lab before you open [solutions/](solutions/README.md).
 

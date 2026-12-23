@@ -2,16 +2,16 @@
 """The course helper. `make check` and `python course.py check` do the same thing.
 
   python course.py check          the course itself works on this computer
-  python course.py my-check       score your own work (add a lesson number to score just one: my-check 1.2)
+  python course.py my-check       score your own work (add a lesson number to score just one: my-check 2)
   python course.py ready          are you ready for DevOps for AI/ML Systems?
-  python course.py catch-up 2.2   copy the finished work from the lessons before 2.2 into a new folder
+  python course.py catch-up 4     copy the finished work from the lessons before 4 into a new folder
 """
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from lab.checks import LESSONS, ROOT, installed, score
+from lab.checks import LESSONS, ROOT, folder_name, installed, score
 
 WORK = ROOT / "my-work"
 
@@ -19,7 +19,7 @@ WORK = ROOT / "my-work"
 def need_tools():
     missing = [name for name in ("pandas", "scikit-learn", "fastapi", "httpx2", "pytest") if not installed(name)]
     if missing:
-        sys.exit(f"error: missing {', '.join(missing)}. Turn on .venv, then run: pip install -r requirements.txt")
+        sys.exit(f"error: missing {', '.join(missing)}. Turn on your box (.venv), then run: python -m pip install -r requirements.txt")
 
 
 def check():
@@ -71,9 +71,9 @@ def ready(work=WORK):
 
 
 def catch_up(lesson=""):
-    if lesson not in LESSONS or lesson == "1.1":
-        sys.exit("error: add the lesson you want to start, like: python course.py catch-up 2.2")
-    folder = ROOT / "catch-up" / f"before-lesson-{lesson.replace('.', '-')}"
+    if lesson not in LESSONS or lesson == "1":
+        sys.exit("error: add the lesson you want to start, like: python course.py catch-up 4")
+    folder = ROOT / "catch-up" / f"before-lesson-{lesson}"
     if folder.exists():
         sys.exit(f"error: {folder.relative_to(ROOT)} is already there. Nothing was changed.")
     folder.mkdir(parents=True)
@@ -81,7 +81,7 @@ def catch_up(lesson=""):
         if number == lesson:
             break
         for name in LESSONS[number][2]:
-            shutil.copy(ROOT / "solutions" / f"lesson-{number.replace('.', '-')}" / name, folder / name)
+            shutil.copy(ROOT / "solutions" / folder_name(number) / name, folder / name)
     print(f"Copied the finished work to {folder.relative_to(ROOT).as_posix()}. Your my-work folder is unchanged.")
 
 
@@ -92,7 +92,7 @@ def main():
         sys.exit(__doc__.strip())
     if args[0] in ("my-check", "ready"):
         lesson = args[1] if len(args) == 2 else ""
-        if lesson not in ("1.1", "1.2"):
+        if lesson not in ("1", "2", "3", "6"):      # these four run without extra tools
             need_tools()
     commands[args[0]](*args[1:])
 
