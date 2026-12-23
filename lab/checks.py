@@ -1,4 +1,5 @@
 """Scores the learner's own files. Each check returns 3 (passed, hint) pairs. It never shows the answer."""
+import ast
 import json
 import os
 import re
@@ -10,7 +11,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KITTEN = {"age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}
+KITTEN = {"name": "Luna", "age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}
 
 
 def run(args, cwd, stdin=""):
@@ -58,36 +59,90 @@ def pins(path):
     return dict(re.findall(r"^\s*([\w.-]+)\s*==\s*([\w.]+)", text, re.M))
 
 
+BOX_TOOLS = ("pandas", "scikit-learn", "fastapi", "uvicorn", "httpx2", "pytest")
+
+
 def check_box(work):
     mine = pins(work / "requirements.txt")
+    off = [name for name in BOX_TOOLS if name not in mine or mine[name] != installed(name)]
     wrong = [n for n, v in pins(ROOT / "requirements.txt").items() if installed(n) != v]
     return [
         (sys.prefix != sys.base_prefix, "You're outside the box. Turn on .venv, then try again."),
-        ("pandas" in mine and mine["pandas"] == installed("pandas"),
-         "my-work/requirements.txt needs one line for pandas: the name, two equals signs, and the version you have."),
+        (not off, f"Look at these lines in my-work/requirements.txt: {', '.join(off)}. "
+                  "Each one needs the name, two equals signs, and the version you have."),
         (not wrong, f"These tools are missing or a different version: {', '.join(wrong)}. "
-                    "Run: pip install -r requirements.txt"),
+                    "Run: python -m pip install -r requirements.txt"),
     ]
 
 
-def check_card(work):
-    folder = throwaway(work, "pet_card.py")
+def read_boxes(path):
+    """The top-level `label = value` lines in a script. Empty if Python can't read the file."""
     try:
-        def card(name, age):
-            return run(["my-work/pet_card.py"], folder, f"{name}\n{age}\n")
-        first, second, baby = card("Biscuit", 7), card("Waffles", 12), card("Biscuit", 0)
-        ran = first.returncode == 0 and second.returncode == 0 and baby.returncode == 0
-        shows = "Biscuit" in first.stdout and "7" in first.stdout \
-            and "Waffles" in second.stdout and "12" in second.stdout
-        group = "baby" in baby.stdout.lower() and "baby" not in first.stdout.lower()
+        tree = ast.parse(path.read_text(encoding="utf-8-sig", errors="replace"))
+    except SyntaxError:
+        return None, {}
+    return tree, {line.targets[0].id: line for line in tree.body
+                  if isinstance(line, ast.Assign) and isinstance(line.targets[0], ast.Name)}
+
+
+def with_new_values(path, **values):
+    """The same script, with something else inside its labeled boxes."""
+    tree, boxes = read_boxes(path)
+    if tree is None:
+        return ""
+    for label, value in values.items():
+        if label in boxes:
+            boxes[label].value = ast.parse(repr(value), mode="eval").body
+    return ast.unparse(tree)
+
+
+def check_card(work):
+    folder = throwaway(work, "my_card.py")
+    try:
+        file = folder / "my-work" / "my_card.py"
+        done = run(["my-work/my_card.py"], folder)
+        tree, boxes = read_boxes(file)
+        held = {label: getattr(boxes[label].value, "value", None) for label in ("name", "kind", "age") if label in boxes}
+        f_string = tree is not None and any(isinstance(node, ast.JoinedStr) for node in ast.walk(tree))
+        file.write_text(with_new_values(file, name="Zuzu", kind="otter", age=13), encoding="utf-8")
+        other = run(["my-work/my_card.py"], folder)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
-    broken = next((d for d in (first, second, baby) if d.returncode), None)
-    why = f" Python said: {last_line(broken)}" if broken else ""
+    ran = done.returncode == 0
+    why = f" Python said: {last_line(done)}" if not ran else ""
+    filled = len(held) == 3 and type(held["age"]) in (int, float) and all(str(v) in done.stdout for v in held.values())
+    follows = f_string and other.returncode == 0 and all(word in other.stdout for word in ("Zuzu", "otter", "13"))
     return [
-        (ran, f"It should ask for a name, then an age, and finish without an error.{why}"),
-        (ran and shows, "The card should show the name and age that the person typed, for any pet."),
-        (ran and group, "A pet younger than 1 should say baby. An older pet should not."),
+        (ran and len(done.stdout.strip().splitlines()) >= 3,
+         f"Your card should run without an error and print at least 3 lines.{why}"),
+        (ran and filled, "Make three boxes named name, kind and age, and print all three. The age is a number, so no quotes."),
+        (ran and filled and follows, "I put a new pet in your boxes, and the card didn't change. "
+                                     "Print the boxes with an f-string, like {name}. Don't type the pet twice."),
+    ]
+
+
+OTHER_DOGS = [{"name": "Zuzu", "age": 3}, {"name": "Koda", "age": 0}, {"name": "Fig", "age": 1},
+              {"name": "Dot", "age": 0}, {"name": "Ollie", "age": 0}, {"name": "Tank", "age": 0}, {"name": "Bea", "age": 12}]
+
+
+def check_puppies(work):
+    folder = throwaway(work, "count_puppies.py")
+    try:
+        file = folder / "my-work" / "count_puppies.py"
+        done = run(["my-work/count_puppies.py"], folder)
+        file.write_text(with_new_values(file, pets=OTHER_DOGS), encoding="utf-8")
+        other = run(["my-work/count_puppies.py"], folder)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+    def says(result, count):
+        return result.returncode == 0 and re.search(rf"^puppies: {count}\s*$", result.stdout, re.M) is not None
+    why = f" Python said: {last_line(done)}" if done.returncode else ""
+    return [
+        (says(done, 3), f"The last line should be puppies: and the right count. Count the zeros in the list by eye.{why}"),
+        (says(other, 4), "I tried your script on seven other dogs, and the count was wrong. Let the loop do the counting."),
+        (other.returncode == 0 and all(dog["name"] in other.stdout for dog in OTHER_DOGS),
+         "Print every dog's name inside the loop, so any list works."),
     ]
 
 
@@ -131,7 +186,8 @@ def check_clean(work):
     ]
 
 
-SCORES = {"accuracy": 0.631, "precision": 0.341, "recall": 0.682, "f1": 0.455}
+SCORES = {"accuracy": 0.631, "precision": 0.341, "recall": 0.682, "f1": 0.455,
+          "second_accuracy": 0.8, "second_f1": 0.316}
 
 
 def check_judge(work):
@@ -150,7 +206,7 @@ def check_judge(work):
     hint = "The scores aren't the fair ones. Study the train pile, and score on the validation pile."
     if done.returncode:
         hint = f"The script stopped early. Python said: {last_line(done)}"
-    elif close("f1", 0.5, 0.0011):
+    elif close("f1", 0.5, 0.0011) or close("second_f1", 0.197, 0.0011):
         hint = "That F1 comes from the train pile. The model has already seen those pets, so it isn't a fair test."
     tokens = [metrics.get("tokens_in"), metrics.get("tokens_out")]
     counted = all(isinstance(n, int) and n > 0 for n in tokens)
@@ -159,8 +215,9 @@ def check_judge(work):
     return [
         (fair, hint),
         (priced, "The cost is off. Tokens in and tokens out have different prices. Add both, then divide by 1,000,000."),
-        (saved and fair and "0.455" in summary and "$" in summary,
-         "Run your script so it saves my-work/metrics.json and my-work/summary.md, with the F1 and the cost inside."),
+        (saved and fair and metrics.get("winner") == "first" and "0.455" in summary and "$" in summary,
+         "The winner is the model with the higher F1. Fix gap 3, then run your script so it saves "
+         "my-work/metrics.json and my-work/summary.md."),
     ]
 
 
@@ -172,10 +229,11 @@ from app import app
 client = TestClient(app)
 good = {good!r}
 answers = [client.post("/predict", json=good)]
-answers += [client.post("/predict", json=dict(good, **change)) for change in ({{"age_years": -3}}, {{"kind": "dragon"}})]
+answers += [client.post("/predict", json=dict(good, **change)) for change in ({{"age_years": -5}}, {{"kind": "dragon"}}, {{"name": ""}})]
 body = answers[0].json()
 print(json.dumps({{"codes": [a.status_code for a in answers],
                    "fields": answers[0].status_code == 200 and body.get("adopted_soon") is True
+                             and body.get("name") == good["name"]
                              and isinstance(body.get("chance"), float) and abs(body["chance"] - 0.844) < 0.002}}))
 """
 
@@ -184,13 +242,14 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 app = FastAPI()
 class Pet(BaseModel):
-    age_years: float{rule}
+    name: str{name_rule}
+    age_years: float{age_rule}
     kind: str
     size: str
     house_trained: str
 @app.post("/predict")
 def predict(pet: Pet):
-    return {{"adopted_soon": True, "{field}": 0.844}}
+    return {{"{name}": pet.name, "adopted_soon": True, "{chance}": 0.844}}
 """
 
 
@@ -201,35 +260,44 @@ def check_serve(work):
         try:
             seen = json.loads(done.stdout.strip().splitlines()[-1])
         except (IndexError, ValueError):
-            seen = {"codes": [0, 0, 0], "fields": False}
+            seen = {"codes": [0, 0, 0, 0], "fields": False}
 
         def tests_pass():
             return run(["-m", "pytest", "my-work", "-q", "-p", "no:cacheprovider"], folder).returncode
         own = tests_pass()
         caught = []
-        for rule, field in ((" = Field(ge=0)", "chance"), (" = Field(ge=0)", "score"), ("", "chance")):
-            (folder / "my-work" / "app.py").write_text(BROKEN_APP.format(rule=rule, field=field), encoding="utf-8")
+        fine = {"name_rule": " = Field(min_length=1)", "age_rule": " = Field(ge=0)", "name": "name", "chance": "chance"}
+        for broken in ({}, {"chance": "score"}, {"name": "pet"}, {"age_rule": ""}, {"name_rule": ""}):
+            (folder / "my-work" / "app.py").write_text(BROKEN_APP.format(**{**fine, **broken}), encoding="utf-8")
             caught.append(tests_pass())
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     why = f" Python said: {last_line(done)}" if done.returncode else ""
     return [
         (seen["codes"][0] == 200 and seen["fields"],
-         f"A good order to /predict should come back with adopted_soon and chance.{why}"),
-        (seen["codes"][1:] == [422, 422], "An age below zero and an unknown kind should both be refused with 422."),
-        (own == 0 and caught == [0, 1, 1],
-         "Your tests should pass on your app. They should fail if the field chance is renamed, "
-         "and fail if a bad age gets in."),
+         f"A good order to /predict should come back with name, adopted_soon and chance.{why}"),
+        (seen["codes"][1:] == [422, 422, 422],
+         "A bad age, an unknown kind and an empty name should all be refused with 422."),
+        (own == 0 and caught == [0, 1, 1, 1, 1],
+         "Your tests should pass on your app. They should fail if name or chance goes missing "
+         "from the answer, and fail if a bad age or an empty name gets in."),
     ]
 
 
 LESSONS = {
-    "1.1": ("Python That Runs Anywhere", "rebuild a box with exact versions", ["requirements.txt"], check_box),
-    "1.2": ("Playground & Setup", "write a small Python program", ["pet_card.py"], check_card),
-    "2.1": ("Data, Scripts & Clean Code", "clean data and report it", ["clean_pets.py"], check_clean),
-    "2.2": ("Running & Judging a Real Model", "judge a model fairly, and price a call", ["judge_model.py"], check_judge),
-    "3.1": ("Serve It, Test It, make ready", "serve a model with FastAPI and tests", ["app.py", "test_app.py"], check_serve),
+    "1": ("Talk to the Computer", "store facts in boxes and print them", ["my_card.py"], check_card),
+    "2": ("Decide and Repeat", "make choices, and repeat with a loop", ["count_puppies.py"], check_puppies),
+    "3": ("Recipes and Files", "clean data and report it", ["clean_pets.py"], check_clean),
+    "4": ("Guess, Then Judge Fairly", "judge two models fairly, and price a call", ["judge_model.py"], check_judge),
+    "5": ("Open the Counter", "serve a model with FastAPI and tests", ["app.py", "test_app.py"], check_serve),
+    "6": ("Pack It and Prove It", "rebuild a box with exact versions", ["requirements.txt"], check_box),
 }
+
+
+def folder_name(lesson):
+    """Lesson 1 lives in lesson-01-talk-to-the-computer, here and in solutions/."""
+    words = re.findall(r"[a-z]+", LESSONS[lesson][0].lower())
+    return f"lesson-{int(lesson):02d}-{'-'.join(words)}"
 
 
 def score(lesson, work):

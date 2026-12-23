@@ -22,4 +22,4 @@ print("Good order: a kitten")
 ask({"age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"})
 
 print("Bad order: an age below zero")
-ask({"age_years": -3, "kind": "cat", "size": "small", "house_trained": "yes"})
+ask({"age_years": -5, "kind": "cat", "size": "small", "house_trained": "yes"})

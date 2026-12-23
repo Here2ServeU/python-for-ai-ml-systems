@@ -1,110 +1,99 @@
-# Lesson 1.2: Playground & Setup
+# Lesson 2: Decide and Repeat
 
-**Stage 1: Foundations & Reproducible Python** · 20 minutes · free, on your own computer
+20 minutes · free, on your own computer
 
-> **Core idea:** Type it. Run it. Read it.
+> **Core idea:** A loop repeats. A dictionary labels.
 
-**Remember this?** What do you look for in your prompt before you run anything? *(`(.venv)`. Turn it on now.)*
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
+**Remember this?** What is a variable? *(A labeled box.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
-Happy Paws Shelter has a stack of pet cards. You could read each one by hand.
-Or you could teach the computer how to read **one** card, then let it do the rest.
+You can print one card. The shelter has a whole room of dogs, and puppies go to a different corner.
+You could sort them by hand. Or you could teach the computer to sort **one**, then let it do the rest.
 
-## The three steps
+**Your station:** the second one. You **sort the cards**.
 
-| Step | What you use |
-|---|---|
-| **1. Store it** | Variables, lists and dictionaries |
-| **2. Decide it** | `if` |
-| **3. Repeat it** | Loops and functions |
-
-## New words
-
-| Word | Plain words |
-|---|---|
-| **Variable** | A name for a value |
-| **List** | Values in order |
-| **Dictionary** | Values with labels |
-| **Function** | A named set of steps |
+```text
+write a card -> [SORT THE CARDS] -> read the list -> guess + check the meter -> open the counter -> pack it
+```
 
 ## Your 20 minutes
 
 | Section | Time |
 |---|:-:|
-| 1. Set Up Your Tools | 4 min |
-| 2. One Pet Card | 4 min |
-| 3. Many Pet Cards | 5 min |
-| 4. Lab and checkpoint | 7 min |
+| 1. Ask a Question | 4 min |
+| 2. Label the Facts | 3 min |
+| 3. Repeat It | 4 min |
+| 4. Count as You Go | 2 min |
+| 5. Break it, then fix it | 2 min |
+| 6. Lab and checkpoint | 5 min |
 
 ---
 
-## 1. Set Up Your Tools (4 min)
+## 1. Ask a Question (4 min)
 
-You need Git, Python and VS Code. If one is missing, follow the video for your computer:
-**[Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0)** · **[Windows](https://www.youtube.com/watch?v=f091sbQSv7I)**
+Python can answer a yes/no question. It says `True` or `False`:
 
-**Open the course in VS Code:**
+| You type | The question |
+|---|---|
+| `age < 1` | Is the age less than 1? |
+| `age >= 1` | Is the age 1 or more? |
+| `age == 1` | Is the age exactly 1? Two equals signs ask. One puts a value in a box |
 
-1. Choose **File → Open Folder**, and pick `python-for-ai-ml-systems`.
-2. Choose **Terminal → New Terminal**. Turn on the box if you don't see `(.venv)`.
-3. Make a new file, `my-work/hello.py`, and type this line:
+Then `if` picks a path:
 
 ```python
-print("Hello, Happy Paws!")
+if age < 1:
+    print("puppy")
+else:
+    print("adult")
 ```
 
-4. Save it. Then run it:
+Read it out loud: "If the age is less than 1, print puppy. Otherwise, print adult."
+Two small things matter: the **colon** at the end of the line, and the **four spaces** under it.
 
+**Guess first:** the age is 2. Which word will print?
+
+<!-- run -->
 ```bash
-python my-work/hello.py
+python lesson-02-decide-and-repeat/demo/puppy_or_adult.py
 ```
 
 **You should see:**
 
 ```text
-Hello, Happy Paws!
+False
+adult
 ```
 
-You typed it, ran it and read it. That's the whole loop, and you'll use it all day.
+**Why it works:** 2 is not less than 1. The answer is `False`, so Python takes the `else` path.
 
-## 2. One Pet Card (4 min)
+## New words
 
-**Store it.** A variable is a name for a value:
+| Word | Plain words |
+|---|---|
+| **Dictionary** | Many facts about one thing, each with a label |
+| **List** | Many things in order |
+| **Loop** | The same steps for every item in a list |
 
-```python
-name = "Pepper"
-age = 2
-```
+## 2. Label the Facts (3 min)
 
-`"Pepper"` has quotes because it's text. `2` has none because it's a number.
-
-A pet has more than one detail. A **dictionary** keeps them together, each with a label:
+A pet has more than one fact. A **dictionary** keeps them together, each with a label:
 
 ```python
 pet = {"name": "Pepper", "kind": "dog", "age": 2}
 print(pet["name"])
 ```
 
-You ask for a value by its label. `pet["name"]` gives you `Pepper`.
+You ask for a fact by its label. `pet["name"]` gives you `Pepper`.
 
-**Decide it.** `if` picks between two paths:
-
-```python
-if pet["age"] < 1:
-    print("Group: baby")
-else:
-    print("Group: grown-up")
-```
-
-Read it out loud: "If the pet's age is less than 1, print baby. Otherwise, print grown-up."
-Two small things matter here: the **colon** at the end of the line, and the **four spaces** under it.
-
-**Guess first:** Pepper is 2. Which line will print? Then run it:
+**Guess first:** what will the Group line say?
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/one_card.py
+python lesson-02-decide-and-repeat/demo/one_card.py
 ```
 
 **You should see:**
@@ -112,165 +101,161 @@ python stage-1/lesson-1-2/demo/one_card.py
 ```text
 Name: Pepper
 Age: 2
-Group: grown-up
+Group: adult
 ```
 
-**Why it works:** 2 is not less than 1, so Python takes the `else` path.
+## 3. Repeat It (4 min)
 
-## 3. Many Pet Cards (5 min)
-
-A **list** holds values in order. Ours holds three dictionaries, one per pet:
+A **list** holds many things in order, inside `[ ]`. This one holds three dictionaries, one per dog:
 
 ```python
 pets = [
-    {"name": "Pepper", "kind": "dog", "age": 2},
-    {"name": "Luna", "kind": "cat", "age": 0},
-    {"name": "Clover", "kind": "rabbit", "age": 5},
+    {"name": "Pepper", "age": 2},
+    {"name": "Luna", "age": 0},
+    {"name": "Clover", "age": 5},
 ]
 ```
 
-A **function** gives a name to a set of steps, so you write them once:
-
-```python
-def age_group(age):
-    if age < 1:
-        return "baby"
-    else:
-        return "grown-up"
-```
-
-`def` starts a function. `age` is what goes in. `return` is what comes out.
-
-**Repeat it.** A loop does the same steps for every item in the list:
+A **loop** does the same steps for each one:
 
 ```python
 for pet in pets:
-    group = age_group(pet["age"])
-    print(f"{pet['name']} the {pet['kind']}: {group}")
+    print(pet["name"])
 ```
 
-Read it out loud: "For each pet in pets, find its group, then print a line."
-The `f` before the quotes lets you drop values into the text, inside `{ }`.
+Read it out loud: "For each pet in pets, print its name."
 
-**Guess first:** how many lines will print?
+The demo puts the `if` inside the loop. **Guess first:** how many lines will print?
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/many_cards.py
+python lesson-02-decide-and-repeat/demo/many_cards.py
 ```
 
 **You should see:**
 
 ```text
-Pepper the dog: grown-up
-Luna the cat: baby
-Clover the rabbit: grown-up
+Pepper: adult
+Luna: puppy
+Clover: adult
 ```
 
-**Why it works:** you described one card. The loop did the rest. For 1,000 pets, the code stays the same size.
+**Why it works:** you described one card, and the loop did the rest. For 1,000 pets, the loop stays the same size.
+
+## 4. Count as You Go (2 min)
+
+To count, start at 0. Add 1 each time you see what you want:
+
+```python
+adults = 0
+for pet in pets:
+    if pet["age"] >= 1:
+        adults = adults + 1
+```
+
+The last line says: "Take what's in the box, add 1, and put it back."
+
+**Guess first:** how many of the three dogs are adults?
+
+<!-- run -->
+```bash
+python lesson-02-decide-and-repeat/demo/count_adults.py
+```
+
+**You should see:**
+
+```text
+adults: 2
+```
 
 ---
 
 ## Break it, then fix it
 
-1. Open `stage-1/lesson-1-2/demo/one_card.py`.
-2. Delete the colon at the end of the line that starts with `if`. Save, and run it.
+1. Open `lesson-02-decide-and-repeat/demo/puppy_or_adult.py`.
+2. Delete the colon at the end of the line that starts with `if`. Save it.
+3. Run it: `python lesson-02-decide-and-repeat/demo/puppy_or_adult.py`
 
 **You should see** an error that ends like this:
 
 ```text
-line 7
-    if pet["age"] < 1
-                     ^
+line 6
+    if age < 1
+              ^
 SyntaxError: expected ':'
 ```
 
-Python tells you the **line number**, points at the spot, and says what it wanted.
-Read errors from the bottom up. Put the colon back, save, and run it again.
+The last line says what Python wanted. The arrow points at the spot. Put the colon back, save, and run it again.
 
-## Lab (7 min)
+## Lab (5 min)
 
-**Warm up.** Copy the half-done file, and fill in its two gaps:
+Six new dogs came in today. **Count the puppies.** A puppy is younger than 1.
+
+**Warm up (optional).** Open `practice/finish_me.py` in this lesson's folder, and fill its two gaps. Then run it:
+`python lesson-02-decide-and-repeat/practice/finish_me.py`. **You should see** `Milo`, then `Rosie`.
+
+**Now the real one.** Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-2/practice/finish_me.py my-work/` | `Copy-Item stage-1/lesson-1-2/practice/finish_me.py my-work/` |
+| `cp lesson-02-decide-and-repeat/practice/count_puppies.py my-work/` | `Copy-Item lesson-02-decide-and-repeat/practice/count_puppies.py my-work/` |
 
-Run it with `python my-work/finish_me.py`. **You should see** `Milo`, then `Rosie`.
+- [ ] Open `my-work/count_puppies.py`. Fill its four gaps marked `____`.
+- [ ] Before you run it, count the puppies by eye.
+- [ ] Run it: `python my-work/count_puppies.py`
 
-**Now you write it.** Make a new, blank file: `my-work/pet_card.py`.
-It asks for a pet's name and age, then prints a tidy card. You need two new tools:
-
-```python
-name = input("Pet's name? ")
-age = int(input("Pet's age in years? "))
-```
-
-`input` waits for the person to type. It always gives you text, so `int` turns `"3"` into the number 3.
-
-Your checklist:
-
-- [ ] Ask for the name, then the age.
-- [ ] Print a card with the name and the age on it.
-- [ ] Add one more line: `baby` if the pet is younger than 1, or `grown-up` if not.
-- [ ] Bonus: put the baby or grown-up choice in a function.
-
-Yours can look different. Here's one card, for a pet named Milo who is 3:
+**You should see** six names, then this line:
 
 ```text
------ PET CARD -----
-Name:  Milo
-Age:   3
-Group: grown-up
---------------------
+puppies: 3
 ```
+
+**Want more?** Close the file, and write the loop again in a blank file, from memory.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.2` | `python course.py my-check 1.2` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 1.2 - Playground & Setup
+Lesson 2 - Decide and Repeat
   Score: 3 / 3
 ```
 
-It runs your program with a few pets you haven't tried. If something's off, it gives you a hint.
-`make my-check` on its own scores every lesson you've started.
+It also tries your loop on seven dogs you haven't met.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Replace the `____` |
-| `IndentationError` | The lines under `if`, `else`, `for` or `def` need four spaces |
-| `KeyError: 'Name'` | The label must match exactly. `"name"` and `"Name"` are different |
-| `ValueError: invalid literal for int()` | You typed words for the age. Type a number, like 3 |
-| `TypeError: '<' not supported` | The age is still text. Put `int( )` around the `input` |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | A gap is still there | Replace the `____` |
+| `IndentationError: expected an indented block` | A line should be pushed in | Put four spaces under `if`, `else` and `for` |
+| `KeyError: '____'` or `KeyError: 'Name'` | No fact has that label | Match the label exactly. `"name"` and `"Name"` are different |
+| `SyntaxError: expected ':'` | A colon is missing | Add `:` at the end of that line |
+| `puppies: 1`, not 3 | The count starts over each time | Gap 4 needs the old count: `puppies + 1` |
 
 ## Self-check
 
 1. When do you use a dictionary instead of a list?
-2. What does a function save you from?
+2. What does a loop save you from?
 
 <details><summary>Answers</summary>
 
-1. When each value needs a label.
+1. When each fact needs a label.
 2. Writing the same steps again and again.
 </details>
 
 ## Teach it back
 
-Explain the core idea to someone in 60 seconds. Use one real example, and one line from your program.
-Learning with a friend? Swap programs, and read each other's `if` out loud.
+Say it to someone in one sentence, in your own words. Start with: "A loop repeats, and a dictionary labels..."
 
 ## Your win
 
-**You wrote a working program.**
-Next: 1,000 real rows, and some are blank. Go to **[Lesson 2.1: Data, Scripts & Clean Code](../../stage-2/lesson-2-1/README.md)**.
+**Your program makes choices, and does the boring part for you.**
+Next: 1,000 real rows, and some have holes in them. Go to **[Lesson 3: Recipes and Files](../lesson-03-recipes-and-files/README.md)**.
 
 ---
 

@@ -12,6 +12,6 @@ def test_good_order_gets_an_answer():
 
 
 def test_bad_age_is_refused():
-    bad = {"age_years": -3, "kind": "cat", "size": "small", "house_trained": "yes"}
+    bad = {"age_years": -5, "kind": "cat", "size": "small", "house_trained": "yes"}
     reply = client.post("/predict", json=bad)
     assert reply.status_code == 422

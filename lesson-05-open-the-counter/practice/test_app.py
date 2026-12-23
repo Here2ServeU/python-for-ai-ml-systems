@@ -3,16 +3,23 @@ from app import app
 from fastapi.testclient import TestClient
 
 client = TestClient(app)
-KITTEN = {"age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}
+KITTEN = {"name": "Luna", "age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}
 
 
 def test_good_order_gets_an_answer():
     reply = client.post("/predict", json=KITTEN)
-    assert reply.status_code == ____              # gap 1: the number that means "OK"
-    assert 0 <= reply.json()["____"] <= 1         # gap 2: the field your app promises
+    assert reply.status_code == 200
+    assert 0 <= reply.json()["chance"] <= 1
+    assert reply.json()["____"] == "Luna"         # gap 1: the new field
 
 
 def test_bad_age_is_refused():
-    bad = {"age_years": -3, "kind": "cat", "size": "small", "house_trained": "yes"}
+    bad = {"name": "Luna", "age_years": -5, "kind": "cat", "size": "small", "house_trained": "yes"}
     reply = client.post("/predict", json=bad)
-    assert reply.status_code == ____              # gap 3: the number that means "bad order"
+    assert reply.status_code == 422
+
+
+def test_blank_name_is_refused():
+    blank = {"name": ____, "age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}  # gap 2: an empty name
+    reply = client.post("/predict", json=blank)
+    assert reply.status_code == ____              # gap 3: the number that means "refused"

@@ -1,4 +1,4 @@
-"""The counter. Run: uvicorn app:app --app-dir stage-3/lesson-3-1/demo --port 8000"""
+"""The counter. Run: python -m uvicorn app:app --app-dir lesson-05-open-the-counter/demo --port 8000"""
 from typing import Literal
 
 import pandas as pd
@@ -12,7 +12,7 @@ CLUES = ["age_years"] + WORDS
 
 
 def train():
-    """Lesson 2.2's model. It trains each time the app starts, because nothing is saved yet."""
+    """Lesson 4's model. It trains each time the app starts, because nothing is saved yet."""
     pets = pd.read_csv("data/pets.csv").dropna(subset=["age_years"])
     X, y = pd.get_dummies(pets[CLUES], columns=WORDS), pets["adopted_soon"]
     X_rest, _, y_rest, _ = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)

@@ -1,114 +1,106 @@
-# Lesson 2.1: Data, Scripts & Clean Code
+# Lesson 3: Recipes and Files
 
-**Stage 2: Data, Models & Evaluation** · 25 minutes · free, on your own computer
+20 minutes · free, on your own computer
 
-> **Core idea:** Bad data in, bad answers out. Say so in one clear sentence.
+> **Core idea:** Bad data in, bad answers out. So say what's missing.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What does a loop do? *(The same steps for every item in a list.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
-You are making a guest list. Some cards have no phone number.
+You're making a guest list. Some cards have no phone number.
 If you guess, you call the wrong person. If you skip them and say so, everyone knows what happened.
 
-## The three steps
+**Your station:** the third one. You **read the list**, all 1,000 pets.
 
-| Step | What you do |
-|---|---|
-| **1. Read it** | Open the file |
-| **2. Check it** | Count what is blank or broken |
-| **3. Report it** | Save the result for the next step |
+```text
+write a card -> sort the cards -> [READ THE LIST] -> guess + check the meter -> open the counter -> pack it
+```
 
-This is station 1 of the assembly line: **read the list**.
-
-## New words
-
-| Word | Plain words |
-|---|---|
-| **CSV** | A table saved as plain text |
-| **JSON** | Labeled data in text form |
-| **JSONL** | One JSON record per line |
-| **Type hint** | A note that says what kind of value to expect |
-
-## Your 25 minutes
+## Your 20 minutes
 
 | Section | Time |
 |---|:-:|
-| 1. Three File Shapes | 4 min |
-| 2. Clean the List | 5 min |
-| 3. Clean Functions | 4 min |
-| 4. Lab and checkpoint | 12 min |
+| 1. Write a Recipe | 4 min |
+| 2. Read the List | 4 min |
+| 3. Save a Report | 3 min |
+| 4. Break it, then fix it | 3 min |
+| 5. Lab and checkpoint | 6 min |
 
 ---
 
-## 1. Three File Shapes (4 min)
+## 1. Write a Recipe (4 min)
 
-The same pet can be saved in three ways.
+A **function** is a recipe with a name. You write the steps once, and use them as often as you like:
 
-**Guess first:** which one looks most like a Python dictionary?
+```python
+def age_group(age):
+    if age < 1:
+        return "puppy"
+    else:
+        return "adult"
+```
+
+| Piece | What it says |
+|---|---|
+| `def age_group` | "Here's a recipe called `age_group`" |
+| `(age)` | What goes in |
+| `return` | What comes out |
+
+To use it, write its name, and put a value in the brackets: `age_group(0)`
+
+**Guess first:** what comes out for a 0, and for a 5?
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/three_shapes.py
+python lesson-03-recipes-and-files/demo/recipe.py
 ```
 
 **You should see:**
 
 ```text
-CSV
-name,kind,age_years
-Pepper,dog,2
-
-JSON
-{
-  "name": "Pepper",
-  "kind": "dog",
-  "age_years": 2
-}
-
-JSONL
-{"name": "Pepper", "kind": "dog", "age_years": 2}
-{"name": "Luna", "kind": "cat", "age_years": 0}
+puppy
+adult
 ```
 
-| Shape | Good for |
+## New words
+
+| Word | Plain words |
 |---|---|
-| **CSV** | Tables, like a spreadsheet. The labels are written once, at the top |
-| **JSON** | One record or one report. It looks like a dictionary |
-| **JSONL** | Long lists of records. You can read it one line at a time |
+| **Function** | A recipe with a name: something goes in, something comes out |
+| **CSV** | A table saved as plain text |
+| **JSON** | A dictionary saved to a file |
 
-You'll meet all three in AI work. Tables are often CSV, settings are often JSON, and AI training examples are
-often JSONL.
-
-## 2. Clean the List (5 min)
+## 2. Read the List (4 min)
 
 Open `data/pets.csv` in VS Code. It's the shelter's real job: 1,000 pets, one per line. (The pets are made up.)
+A **CSV** is a table saved as plain text. The top line holds the labels.
 
-`csv.DictReader` turns each line into a dictionary, and the labels come from the top line:
+Python can turn each line into a dictionary, just like the ones in Lesson 2:
 
 ```python
+import csv
+
 with open("data/pets.csv", encoding="utf-8") as file:
     pets = list(csv.DictReader(file))
 ```
 
-`with` opens the file, and closes it when you're done.
+`import csv` borrows a tool that comes with Python. `with open` opens the file, and closes it when you're done.
 
-Some ages are missing. In a CSV, a blank cell arrives as **empty text**, `""`. It does not arrive as 0.
+Some ages are missing. A blank cell arrives as **empty text**, `""`. It does not arrive as 0. So we can count them:
 
 ```python
-blank = 0
-for pet in pets:
-    if pet["age_years"] == "":
-        blank = blank + 1
+if pet["age_years"] == "":
+    blank = blank + 1
 ```
-
-`==` asks "are these the same?" One `=` stores a value.
 
 **Guess first:** out of 1,000 pets, how many ages are blank?
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/count_blanks.py
+python lesson-03-recipes-and-files/demo/count_blanks.py
 ```
 
 **You should see:**
@@ -118,36 +110,26 @@ rows: 1000
 blank ages: 27
 ```
 
-**What do we do with the 27?** We skip them, and we say so. A blank age is not age 0.
+**What do we do with the 27?** We skip them, and we say so. We never invent an age.
 A 0 would tell the model that 27 unknown pets are newborns, and it would learn something false.
 
-## 3. Clean Functions (4 min)
+## 3. Save a Report (3 min)
 
-A clean function does **one** job, and says what it does. Here's the same count as a function:
+Counts on a screen disappear. Save them in a file, so the next person can use them.
+**JSON** is a dictionary saved to a file:
 
 ```python
-def count_blank_ages(pets: list) -> int:
-    """Count the pets whose age is blank."""
-    blank = 0
-    for pet in pets:
-        if pet["age_years"] == "":
-            blank = blank + 1
-    return blank
+with open(REPORT, "w", encoding="utf-8") as file:
+    json.dump(report, file, indent=2)
 ```
 
-| Piece | What it says |
-|---|---|
-| `pets: list` | A type hint: a list goes in |
-| `-> int` | A type hint: a whole number comes out |
-| `"""Count ..."""` | One line that says what the function does |
+`"w"` means write. `json.dump` puts the dictionary in the file.
 
-Python doesn't enforce type hints. They're notes for people, and VS Code uses them to warn you.
-
-`clean_pets.py` puts all three steps together. **Read it. Check it. Report it.**
+The demo joins all the steps: read it, count it, report it. **Guess first:** 1,000 pets, 27 blanks. How many are good?
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/clean_pets.py
+python lesson-03-recipes-and-files/demo/clean_pets.py
 ```
 
 **You should see:**
@@ -157,19 +139,23 @@ python stage-2/lesson-2-1/demo/clean_pets.py
 saved my-work/demo_report.json
 ```
 
-Remember **973**. Those are the pets with an age, and the model in Lesson 2.2 learns from them.
+Open `my-work/demo_report.json`. It looks like a dictionary, because it is one.
+Remember **973**. Those are the pets with an age. The model in Lesson 4 uses only them.
+
+*(In the demo you'll see notes like `pets: list` and `-> int`. They tell people what goes in and what comes out.
+Python runs the same without them.)*
 
 ---
 
 ## Break it, then fix it
 
-Rename the data file, so the scripts can't find it:
+Rename the data file, so the script can't find it:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
 | `mv data/pets.csv data/lost.csv` | `Rename-Item data/pets.csv lost.csv` |
 
-Run the first script: `python stage-2/lesson-2-1/demo/count_blanks.py`
+Run the first script: `python lesson-03-recipes-and-files/demo/count_blanks.py`
 
 **You should see** several lines, and this one at the end:
 
@@ -177,82 +163,62 @@ Run the first script: `python stage-2/lesson-2-1/demo/count_blanks.py`
 FileNotFoundError: [Errno 2] No such file or directory: 'data/pets.csv'
 ```
 
-That helps a programmer. It doesn't help the shelter manager. Now run `clean_pets.py` the same way:
+The last line names the file it wanted. So look in the box, and see what's really there:
+
+| Mac · Linux | Windows (PowerShell) |
+|---|---|
+| `ls data` | `dir data` |
+
+**You should see** `lost.csv`, and no `pets.csv`. Before you fix it, run `clean_pets.py` too:
+`python lesson-03-recipes-and-files/demo/clean_pets.py`
 
 ```text
 error: data/pets.csv not found. Run this from the course folder, and check the file name.
 ```
 
-One sentence: what's wrong, and what to do. This is the part that does it:
-
-```python
-    try:
-        with open(path, encoding="utf-8") as file:
-            return list(csv.DictReader(file))
-    except FileNotFoundError:
-        sys.exit(f"error: {path} not found. Run this from the course folder, and check the file name.")
-```
-
-`try` runs the risky step. `except` says what to do if that one error happens. `sys.exit` stops with your message.
-
-**Fix it.** Give the file its name back:
+Same problem, but one clear sentence. That's a kind program. **Now put the name back:**
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
 | `mv data/lost.csv data/pets.csv` | `Rename-Item data/lost.csv pets.csv` |
 
-## Lab (12 min)
+## Lab (6 min)
 
 A second shelter sent its list, `data/pets_messy.csv`. It has 24 pets, and it's worse.
-Some ages are blank. Others are **words**, like `two`.
+Some ages are blank. Others are **words**, like `two`. Open it and look.
 
-**Warm up.** How do you spot a word? Try to read it as a number. Copy the half-done file, and fill in its two gaps:
+Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/finish_me.py my-work/` | `Copy-Item stage-2/lesson-2-1/practice/finish_me.py my-work/` |
+| `cp lesson-03-recipes-and-files/practice/clean_pets.py my-work/` | `Copy-Item lesson-03-recipes-and-files/practice/clean_pets.py my-work/` |
 
-Run it with `python my-work/finish_me.py`. **You should see** `True`, then `False`.
+Two recipes are already written for you. `load_pets` reads a file. `is_number` tries to read some text as a number,
+and says `True` or `False`.
 
-**Now you write it.** Make a new, blank file: `my-work/clean_pets.py`. Use the demo as your guide.
+- [ ] Fill the four gaps marked `____`.
+- [ ] Run it: `python my-work/clean_pets.py`
+- [ ] Open `my-work/report.json`, and check the counts by eye.
 
-- [ ] Read `data/pets_messy.csv`.
-- [ ] Count the blank ages, the bad ages (words), and the good rows.
-- [ ] Save the counts to `my-work/report.json`, with these four labels:
+**You should see** four counts. Blank + bad + good must equal the total, which is 24.
 
-| Label | What it counts |
-|---|---|
-| `total_rows` | Every pet |
-| `blank_ages` | The age is empty |
-| `bad_ages` | There's text, but it isn't a number |
-| `good_rows` | The age is a number |
+**Want more?**
 
-- [ ] If the file is missing, print one clear sentence that names it.
-- [ ] Give each function type hints and a one-line note.
-
-To save the report, use `json.dump`:
-
-```python
-with open("my-work/report.json", "w", encoding="utf-8") as file:
-    json.dump(report, file, indent=2)
-```
-
-`"w"` means write. Don't forget `import csv`, `import json` and `import sys` at the top.
-
-**Check by eye:** blank + bad + good must equal the total.
+- Finish `practice/finish_me.py` in this lesson's folder, to see how `is_number` works.
+- Write `clean_pets.py` again from a blank file, with the demo as your guide.
+- Run `python lesson-03-recipes-and-files/demo/three_shapes.py`. It shows one pet as CSV, JSON and JSONL
+  (one JSON record per line, used for AI training examples).
 
 ## Checkpoint
 
-Run your script first, so the report exists: `python my-work/clean_pets.py`
-
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 3` | `make my-check LESSON=3` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - Data, Scripts & Clean Code
+Lesson 3 - Recipes and Files
   Score: 3 / 3
 ```
 
@@ -260,33 +226,33 @@ It also tries your script on a list you haven't seen, and with the file missing.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `ValueError: could not convert string to float` | A blank or a word reached `float( )`. Check for `""` first, and put `float` inside a `try` |
-| `KeyError: 'age'` | The label in this file is `age_years` |
-| `NameError: name 'json' is not defined` | Add `import json` at the top |
-| All the counts are 0 | Is `return` too far to the right? Inside the loop, it stops at the first pet |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | A gap is still there | Replace the `____` |
+| `KeyError: 'age'` | No column has that label | The label in this file is `age_years` |
+| `error: ... not found` | The file name is wrong, or you're in the wrong folder | Check gap 4. It needs `"data/pets_messy.csv"`, with the quotes |
+| `blank_ages` is 0 | You looked for the wrong thing | A blank is two quotes with nothing between them: `""` |
+| `data/pets.csv not found` in a later lesson | The file still has its new name | Rename `lost.csv` back to `pets.csv` |
 
 ## Self-check
 
 1. Why not fill a blank age with 0?
-2. Which format suits one record per line?
+2. What is JSON?
 
 <details><summary>Answers</summary>
 
-1. Zero is a real number, so the model would learn something false.
-2. JSONL.
+1. Zero is a real age, so the model would learn something false.
+2. A dictionary saved to a file.
 </details>
 
 ## Teach it back
 
-Explain the core idea to someone in 60 seconds. Use the guest list, and one command from the lab.
-Learning with a friend? Ask them: "What would you do with the word `puppy`?"
+Say it to someone in one sentence, in your own words. Start with: "A function is a recipe..."
 
 ## Your win
 
-**Your data is clean and counted.**
-Next: a model that looks right and is not. Go to **[Lesson 2.2: Running & Judging a Real Model](../lesson-2-2/README.md)**.
+**You read 1,000 records, and told the truth about the 27 with holes.**
+Next: a model that looks right and is not. Go to **[Lesson 4: Guess, Then Judge Fairly](../lesson-04-guess-then-judge-fairly/README.md)**.
 
 ---
 

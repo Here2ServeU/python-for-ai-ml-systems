@@ -1,4 +1,4 @@
-"""The counter. Run: uvicorn app:app --app-dir my-work --port 8000"""
+"""The counter. Run: python -m uvicorn app:app --app-dir my-work --port 8000"""
 from typing import Literal
 
 import pandas as pd
@@ -12,7 +12,7 @@ CLUES = ["age_years"] + WORDS
 
 
 def train():
-    """Lesson 2.2's model. It trains each time the app starts, because nothing is saved yet."""
+    """Lesson 4's model. It trains each time the app starts, because nothing is saved yet."""
     pets = pd.read_csv("data/pets.csv").dropna(subset=["age_years"])
     X, y = pd.get_dummies(pets[CLUES], columns=WORDS), pets["adopted_soon"]
     X_rest, _, y_rest, _ = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
@@ -35,6 +35,7 @@ app = FastAPI(title="Pet Shelter Helper")
 
 class Pet(BaseModel):
     """The order form."""
+    name: str = Field(min_length=1)
     age_years: float = Field(ge=0, le=40)
     kind: Literal["dog", "cat", "rabbit", "bird"]
     size: Literal["small", "medium", "large"]
@@ -44,4 +45,4 @@ class Pet(BaseModel):
 @app.post("/predict")
 def predict(pet: Pet):
     chance = chance_adopted_soon(pet.model_dump())
-    return {"adopted_soon": chance >= 0.5, "chance": chance}
+    return {"name": pet.name, "adopted_soon": chance >= 0.5, "chance": chance}

@@ -4,16 +4,16 @@ Answer from memory. Then open the answers.
 
 ## Day 1
 
-1. What are the three steps that let your project run anywhere?
-2. What goes in Git: the box or the recipe card?
+1. What is a variable?
+2. What are the three steps that let your project run anywhere?
 3. How does a blank age arrive from a CSV?
 4. Why is a model that always says "no" 77% right?
 5. What does `422` mean?
 
 <details><summary>Answers</summary>
 
-1. Box it, pin it, rebuild it.
-2. The recipe card, `requirements.txt`.
+1. A labeled box.
+2. Box it, pin it, rebuild it.
 3. As empty text, `""`.
 4. Most pets wait, so "no" is usually right.
 5. The order broke a rule, so the app refused it.
@@ -39,7 +39,7 @@ Answer from memory. Then open the answers.
 ## Day 30
 
 1. Delete `.venv` and rebuild it without looking anything up.
-2. Write the pet card program again, from a blank file.
+2. Write the pet card and the puppy counter again, from blank files.
 3. Explain the Desert Forecaster to someone new.
 4. Add a rule to your order form, and a test for it.
-5. Run `make ready`. Is it still green?
+5. Run `python course.py ready`. Is it still green?

@@ -16,8 +16,8 @@ def line(good, name, fix):
 
 print("Python for AI/ML Systems - doctor\n")
 line((3, 11) <= sys.version_info[:2] <= (3, 13), f"Python {sys.version.split()[0]}",
-     "This course needs Python 3.11, 3.12 or 3.13. See START-HERE.md.")
+     "This course needs Python 3.11, 3.12 or 3.13. See 'Wrong Python version?' in START-HERE.md.")
 line(shutil.which("git") is not None, "Git", "Install Git with the setup video in START-HERE.md.")
 line(Path("data/pets.csv").exists(), "You're in the course folder", "Run: cd python-for-ai-ml-systems")
 print("\nVS Code can't be checked from here. If it opens, it's fine.")
-sys.exit("\nFix the lines above, then run this again." if problems else print("\nAll set. Open stage-1/lesson-1-1/README.md"))
+sys.exit("\nFix the lines above, then run this again." if problems else print("\nAll set. Go back to START-HERE.md, and build your box."))

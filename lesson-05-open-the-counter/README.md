@@ -1,51 +1,41 @@
-# Lesson 3.1: Serve It, Test It, make ready
+# Lesson 5: Open the Counter
 
-**Stage 3: Serving, Testing & make ready** · 25 minutes · free, on your own computer
+20 minutes · free, on your own computer
 
 > **Core idea:** One order in, one answer out. Test it before anyone else does.
 
-**Remember this?** Which score can't be fooled by a model that always says no? *(F1.)*
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
+**Remember this?** Which score catches a model that always says no? *(F1.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A bakery has no front counter. People walk into the kitchen and grab things.
 Then someone adds a counter with a menu, and wrong orders stop at the door.
 
-Your model is still in the kitchen. Only you can use it, by running a script. **Let's open the counter.**
+Your model is still in the kitchen. Only you can use it, by running a script.
 
-## The three steps
+**Your station:** the fifth one. You **open the counter**.
 
-| Step | What you use |
-|---|---|
-| **1. Open the counter** | One FastAPI endpoint |
-| **2. Check each order** | Pydantic rules |
-| **3. Test the promise** | pytest |
+```text
+write a card -> sort the cards -> read the list -> guess + check the meter -> [OPEN THE COUNTER] -> pack it
+```
 
-## New words
-
-| Word | Plain words |
-|---|---|
-| **API** | A way for one program to ask another |
-| **Endpoint** | One door of an API |
-| **Pydantic** | A tool that checks the shape of data |
-| **Unit test** | A small check of one promise |
-
-**FastAPI** is the package that builds the counter. **pytest** is the package that runs the tests.
-
-## Your 25 minutes
+## Your 20 minutes
 
 | Section | Time |
 |---|:-:|
 | 1. Open the Counter | 4 min |
-| 2. Refuse Bad Orders | 4 min |
-| 3. Test Before You Ship | 4 min |
-| 4. Lab and checkpoint | 13 min |
+| 2. Check Each Order | 3 min |
+| 3. Break it, then fix it | 2 min |
+| 4. Test the Promise | 3 min |
+| 5. Lab and checkpoint | 8 min |
 
 ---
 
 ## 1. Open the Counter (4 min)
 
-You have a function that takes one pet and returns a chance from 0 to 1. A few lines turn it into an endpoint:
+An **API** is a counter for programs: one order in, one answer out. **FastAPI** is the tool that builds it.
 
 ```python
 @app.post("/predict")
@@ -54,17 +44,13 @@ def predict(pet: Pet):
     return {"adopted_soon": chance >= 0.5, "chance": chance}
 ```
 
-| Piece | What it says |
-|---|---|
-| `@app.post("/predict")` | "When an order comes to the `/predict` door, run the function below" |
-| `pet: Pet` | The order must fit the `Pet` form. That's Section 2 |
-| `pet.model_dump()` | Turns the form into a plain dictionary |
-| `return {...}` | The answer, sent back as JSON |
+It's a function, like the ones in Lesson 3. The line above it says: "When an order comes to the `/predict` door, use
+this recipe."
 
 **Start it.** It keeps running, so this terminal stays busy:
 
 ```bash
-uvicorn app:app --app-dir stage-3/lesson-3-1/demo --port 8000
+python -m uvicorn app:app --app-dir lesson-05-open-the-counter/demo --port 8000
 ```
 
 **You should see**, after a few seconds:
@@ -73,14 +59,19 @@ uvicorn app:app --app-dir stage-3/lesson-3-1/demo --port 8000
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
-`uvicorn` is the program that keeps the counter open. `127.0.0.1` means "this computer", so nobody else can reach it.
+`uvicorn` keeps the counter open. `127.0.0.1` means "this computer", so nobody else can reach it.
 
-**Place an order.** Open <http://127.0.0.1:8000/docs> in your browser. FastAPI built this page for you.
-Click **POST /predict**, then **Try it out**. Paste this order and click **Execute**:
+**Place an order.** Open <http://127.0.0.1:8000/docs> in your browser. FastAPI built this test page for you.
+Don't forget `/docs`. The plain address says `Not Found`, because this counter has no front page.
+
+1. Click **POST /predict**, then **Try it out**.
+2. Delete what's in the box, and paste this kitten:
 
 ```json
 {"age_years": 0, "kind": "cat", "size": "small", "house_trained": "yes"}
 ```
+
+3. **Guess first:** will the model say it gets adopted soon? Click **Execute**.
 
 **You should see**, under **Response body**:
 
@@ -91,12 +82,19 @@ Click **POST /predict**, then **Try it out**. Paste this order and click **Execu
 }
 ```
 
-One order in, one answer out. The model gives this kitten a chance of 0.844.
+The model gives this kitten a chance of 0.844. (1 would be certain.)
 
-## 2. Refuse Bad Orders (4 min)
+## New words
 
-What if someone sends an age of -3? The model would still answer, and the answer would mean nothing.
-So the **order form** checks every order first:
+| Word | Plain words |
+|---|---|
+| **API** | A counter for programs: one order in, one answer out |
+| **FastAPI** | The tool that builds the counter |
+| **Test** | A small check that a promise is kept |
+
+## 2. Check Each Order (3 min)
+
+What if someone sends an age of -5? No pet is -5. So an **order form** checks every order first:
 
 ```python
 class Pet(BaseModel):
@@ -109,18 +107,40 @@ class Pet(BaseModel):
 
 | Rule | What it says |
 |---|---|
-| `Field(ge=0, le=40)` | The age must be **g**reater than or **e**qual to 0, and **l**ess than or **e**qual to 40 |
+| `Field(ge=0, le=40)` | The age must be 0 or more, and 40 or less |
 | `Literal["dog", ...]` | Only these exact words |
 
-A `class` is a pattern for making things. This one is a pattern for an order.
+You don't have to know how `class` works yet. Read it as "here's a form, and here are its lines".
 
-**Try it.** Open a **second** terminal and turn on the box. This script sends a good order, then a bad one:
+---
 
-```bash
-python stage-3/lesson-3-1/demo/ask.py
+## Break it, then fix it
+
+Send a bad order on purpose.
+
+1. Go back to the test page. The counter should still be open.
+2. Change the age to `-5`. **Guess first:** will it answer, crash or refuse? Click **Execute**.
+
+**You should see** the code **422**, and this message inside the response:
+
+```text
+Input should be greater than or equal to 0
 ```
 
-**You should see:**
+| Code | In plain words |
+|:-:|---|
+| `200` | "OK, here's your answer" |
+| `422` | "I can read your order, but it breaks a rule" |
+
+Read the message, and fix the order: change the age back to `0`, and click **Execute**. You're back to `200`.
+The model never saw the bad order. The form stopped it at the door.
+
+Now close the counter. Go to its terminal, and press **Ctrl + C** (on a Mac too).
+
+<details><summary>Send the same orders from a script (optional)</summary>
+
+Start the counter again. Open a **second** terminal, turn on your box, and run
+`python lesson-05-open-the-counter/demo/ask.py`
 
 ```text
 Good order: a kitten
@@ -129,34 +149,29 @@ Bad order: an age below zero
 422 age_years: Input should be greater than or equal to 0
 ```
 
-**Why it works:** Pydantic checks the form before your function runs. The model never sees the bad order.
+Press **Ctrl + C** in the first terminal when you're done.
+</details>
 
-| Number | Means |
-|:-:|---|
-| `200` | OK |
-| `422` | I can read your order, but it breaks a rule |
+## 4. Test the Promise (3 min)
 
-Go back to the first terminal, and press **Ctrl + C** to close the counter.
-
-## 3. Test Before You Ship (4 min)
-
-You just checked two orders by hand. Will you do that after every change? A test does it for you.
+You just checked two orders by hand. Will you do that after every change? A **test** does it for you.
 
 ```python
 def test_bad_age_is_refused():
-    bad = {"age_years": -3, "kind": "cat", "size": "small", "house_trained": "yes"}
+    bad = {"age_years": -5, "kind": "cat", "size": "small", "house_trained": "yes"}
     reply = client.post("/predict", json=bad)
     assert reply.status_code == 422
 ```
 
-`assert` means "this must be true". If it isn't, the test fails, and tells you where.
-`client` is a pretend customer. It places orders without starting a server.
+`assert` means "this must be true". `client` is a pretend customer, so you don't need to open the counter.
 
-Open `demo/test_app.py`. It has one test for a good order, and one for a bad order. Run both:
+Open `lesson-05-open-the-counter/demo/test_app.py`. One test sends a good order. The other sends a bad one.
+
+**Guess first:** will both pass?
 
 <!-- run -->
 ```bash
-python -m pytest stage-3/lesson-3-1/demo -q
+python -m pytest lesson-05-open-the-counter/demo -q
 ```
 
 **You should see** this. Your time will differ:
@@ -168,16 +183,42 @@ python -m pytest stage-3/lesson-3-1/demo -q
 
 Each dot is one kept promise.
 
----
+## Lab (8 min)
 
-## Break it, then fix it
+The shelter wants the pet's **name** on every order. Add one field, and test it.
 
-Other programs count on the field name `chance`. What happens if someone renames it?
+Copy the two half-done files:
 
-1. Open `stage-3/lesson-3-1/demo/app.py`.
-2. In the last line, change `"chance": chance` to `"score": chance`. Save, and run the tests again.
+| Mac · Linux | Windows (PowerShell) |
+|---|---|
+| `cp lesson-05-open-the-counter/practice/*.py my-work/` | `Copy-Item lesson-05-open-the-counter/practice/*.py my-work/` |
 
-**You should see** a longer message. These are the lines that matter:
+**Part 1: the app.** Open `my-work/app.py`, and go to the bottom:
+
+- [ ] **Gap 1:** what kind of value is a name? Python's word for text is `str`.
+- [ ] **Gap 2:** send the name back in the answer.
+
+**Part 2: the tests.** Open `my-work/test_app.py`:
+
+- [ ] **Gap 1:** the new field that the answer promises.
+- [ ] **Gap 2:** an empty name. You saw empty text in Lesson 3.
+- [ ] **Gap 3:** the code that means "refused".
+
+Run your tests:
+
+```bash
+python -m pytest my-work -q
+```
+
+**You should see:** `3 passed`
+
+**Want more?**
+
+- Open your own counter: `python -m uvicorn app:app --app-dir my-work --port 8000`. Order with a name on the
+  `/docs` page, then press **Ctrl + C**.
+- Write a fourth test: an unknown kind, like `dragon`, must be refused.
+- In the demo's `app.py`, change `"chance": chance` in the last line to `"score": chance`. Run the demo's tests again.
+  These are the lines that matter:
 
 ```text
 >       assert 0 <= reply.json()["chance"] <= 1
@@ -185,111 +226,53 @@ E       KeyError: 'chance'
 1 failed, 1 passed
 ```
 
-The app still runs, and it still answers. But every program that reads `chance` would break.
-The test caught it before they did. Change it back, and run the tests until you see `2 passed`.
-
-## Lab (13 min)
-
-Build your own counter, then test it. Copy the two half-done files:
-
-| Mac · Linux | Windows (PowerShell) |
-|---|---|
-| `cp stage-3/lesson-3-1/practice/*.py my-work/` | `Copy-Item stage-3/lesson-3-1/practice/*.py my-work/` |
-
-**Part 1: the app.** Open `my-work/app.py`, and go to the bottom:
-
-- [ ] **Gap 1:** the lowest and highest age you accept.
-- [ ] **Gap 2:** the name of the door.
-- [ ] **Gap 3:** the number to send back.
-
-**Part 2: run it and call it.** Start it, then run `ask.py` from a second terminal:
-
-```bash
-uvicorn app:app --app-dir my-work --port 8000
-```
-
-You should see the same four lines as in Section 2. Then press **Ctrl + C**.
-
-**Part 3: the tests.** Open `my-work/test_app.py`, and fill its three gaps. Then run them:
-
-```bash
-python -m pytest my-work -q
-```
-
-**You should see:** `2 passed`
-
-**Want more?** Write a third test: an unknown kind, like `dragon`, must be refused.
+  Other programs count on the name `chance`. The test caught the change before they did. Change it back.
 
 ## Checkpoint
 
-First, this lesson:
-
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 5` | `make my-check LESSON=5` |
+
+**You should see:**
 
 ```text
-Lesson 3.1 - Serve It, Test It, make ready
+Lesson 5 - Open the Counter
   Score: 3 / 3
 ```
 
 It also tests your tests. They must pass on your app, and fail on a broken one.
 
-**Now the finish line for the whole course:**
-
-| Mac · Linux | Windows, or no `make` |
-|---|---|
-| `make ready` | `python course.py ready` |
-
-**You should see:**
-
-```text
-Ready for DevOps for AI/ML Systems?
-
-  [OK]   1.1  rebuild a box with exact versions
-  [OK]   1.2  write a small Python program
-  [OK]   2.1  clean data and report it
-  [OK]   2.2  judge a model fairly, and price a call
-  [OK]   3.1  serve a model with FastAPI and tests
-
-GREEN: you're ready for DevOps for AI/ML Systems.
-```
-
-A `[TODO]` line tells you which lesson to finish.
-
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `address already in use` | The counter is still open somewhere. Press **Ctrl + C** there, or use `--port 8001` |
-| `the counter is closed` | Start the app in the other terminal first |
-| `{"detail":"Not Found"}` | Check gap 2. The door is `/predict`, with the slash |
-| `No module named 'fastapi'` | You're outside the box. Each new terminal needs `.venv` turned on |
-| `FileNotFoundError: data/pets.csv` | Run it from the course folder |
+| You see | What it means | Do this |
+|---|---|---|
+| `address already in use` | A counter is still open somewhere | Press **Ctrl + C** there, or use `--port 8001` |
+| `{"detail":"Not Found"}` | You're at a door that doesn't exist | Add `/docs` to the address in your browser |
+| `No module named 'fastapi'` | Your box is off in this terminal | [Turn on your box](../START-HERE.md#turn-on-your-box) |
+| `NameError: name '____' is not defined` | A gap is still there | Look in both files for `____` |
+| `NameError: name 'name' is not defined` | The name is on the form, not in its own box | Gap 2 in the app is `pet.name` |
+| `FileNotFoundError: ... data/pets.csv` | You're in the wrong folder | Run it from the course folder, `python-for-ai-ml-systems` |
 
 ## Self-check
 
-1. Who catches a wrong order first?
+1. Who sees a bad order first: the form or the model?
 2. Why test the bad order too?
 
 <details><summary>Answers</summary>
 
-1. Pydantic, before your model sees it.
-2. Real users send bad data.
+1. The form. The model never sees it.
+2. Real people send bad orders.
 </details>
 
 ## Teach it back
 
-Explain the core idea to someone in 60 seconds. Use the bakery, one real order, and one command from the lab.
-Learning with a friend? Let them play the customer and send you strange orders.
+Say it to someone in one sentence, in your own words. Start with: "An API is a counter..."
 
 ## Your win
 
-**Your model answers questions.** You built all five pieces, from an empty box to a tested API.
-
-One thing is still missing. The app trains the model again each time it starts, because the model is never saved.
-That's where the next course begins: **[DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems)**.
-You'll save this model, test it, and pack it so it runs anywhere.
+**Your model answers questions, and refuses bad orders.**
+Next: pack it so it runs on any computer. Go to **[Lesson 6: Pack It and Prove It](../lesson-06-pack-it-and-prove-it/README.md)**.
 
 ---
 

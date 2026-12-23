@@ -1,5 +1,5 @@
-# Half done. Fill the gaps marked ____ in 3 places near the bottom.
-"""The counter. Run: uvicorn app:app --app-dir my-work --port 8000"""
+# Half done. Fill the 2 gaps marked ____ near the bottom.
+"""The counter. Run: python -m uvicorn app:app --app-dir my-work --port 8000"""
 from typing import Literal
 
 import pandas as pd
@@ -13,7 +13,7 @@ CLUES = ["age_years"] + WORDS
 
 
 def train():
-    """Lesson 2.2's model. It trains each time the app starts, because nothing is saved yet."""
+    """Lesson 4's model. It trains each time the app starts, because nothing is saved yet."""
     pets = pd.read_csv("data/pets.csv").dropna(subset=["age_years"])
     X, y = pd.get_dummies(pets[CLUES], columns=WORDS), pets["adopted_soon"]
     X_rest, _, y_rest, _ = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
@@ -36,13 +36,15 @@ app = FastAPI(title="Pet Shelter Helper")
 
 class Pet(BaseModel):
     """The order form."""
-    age_years: float = Field(ge=____, le=____)      # gap 1: the lowest and highest age you accept
+    name: ____ = Field(min_length=1)               # gap 1: a name is text. Python calls text str
+    age_years: float = Field(ge=0, le=40)
     kind: Literal["dog", "cat", "rabbit", "bird"]
     size: Literal["small", "medium", "large"]
     house_trained: Literal["yes", "no"]
 
 
-@app.post("____")                                 # gap 2: the name of the door
+@app.post("/predict")
 def predict(pet: Pet):
     chance = chance_adopted_soon(pet.model_dump())
-    return {"adopted_soon": chance >= 0.5, "chance": ____}   # gap 3: the number to send back
+    # gap 2: send the name back too. The form is called pet, and its label is name
+    return {"name": ____, "adopted_soon": chance >= 0.5, "chance": chance}

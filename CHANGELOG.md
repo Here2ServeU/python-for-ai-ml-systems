@@ -1,5 +1,32 @@
 # Changelog
 
+## v3.0.0 (2026-12-23)
+
+The course now starts from zero. You need no Python, and you don't need to have used a terminal.
+It has **6 lessons and 120 minutes**: 20 + 20 + 20 + 25 + 20 + 15. Setup is outside the clock.
+
+| Before | Now |
+|---|---|
+| (new) | START-HERE: the Terminal Bridge, and building your box |
+| Lesson 1.2, first half | Lesson 1: Talk to the Computer |
+| Lesson 1.2, second half | Lesson 2: Decide and Repeat |
+| Lesson 2.1 (and functions, from 1.2) | Lesson 3: Recipes and Files |
+| Lesson 2.2 | Lesson 4: Guess, Then Judge Fairly |
+| Lesson 3.1 | Lesson 5: Open the Counter |
+| Lesson 1.1, and the final check from 3.1 | Lesson 6: Pack It and Prove It |
+
+- **Your name is on the screen in 3 minutes.** The box and exact versions moved to the end, when they make sense.
+- **Every lesson has one error to make and fix**, and a Stuck? table that says what each error means.
+- **New labs.** Lesson 1: invent a pet. Lesson 2: count the puppies. Lesson 4: judge a second model. Lesson 5: add a
+  field and its test. Lesson 6: write the recipe card for your own files.
+- **The Lesson 3 lab has a half-done file now.** Writing it from a blank page is the "Want more?" step.
+- **The old pet card lab**, which asks for a name and an age, is now project 6.
+- **Lesson numbers are 1 to 6** in every command, like `python course.py my-check 4`.
+- **The data, the model and the scores did not change:** 1,000 pets, 27 blank ages, F1 0.455.
+
+**Already started?** Your files in `my-work/` are safe. `clean_pets.py` still counts for Lesson 3. The other labs
+ask for something new, so run `python course.py my-check` to see what's left.
+
 ## v2.0.0 (2026-12-23)
 
 The course now has **3 stages and 5 lessons**, to match the course map.

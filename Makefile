@@ -5,9 +5,9 @@ help:
 	@echo "make tools               is this computer set up?      python setup/doctor.py"
 	@echo "make check               does the course work here?    python course.py check"
 	@echo "make my-check            score your own work          python course.py my-check"
-	@echo "make my-check LESSON=1.2 score one lesson             python course.py my-check 1.2"
+	@echo "make my-check LESSON=2   score one lesson             python course.py my-check 2"
 	@echo "make ready               ready for the next course?   python course.py ready"
-	@echo "make catch-up LESSON=2.2 copy the finished earlier work into a new folder"
+	@echo "make catch-up LESSON=4   copy the finished earlier work into a new folder"
 tools:
 	@"$(PY)" setup/doctor.py
 check:

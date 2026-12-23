@@ -1,5 +1,5 @@
 # Module 02 has moved
 
-It is now **[Lesson 2.2: Running & Judging a Real Model](../stage-2/lesson-2-2/README.md)**.
+It is now **[Lesson 4: Guess, Then Judge Fairly](../lesson-04-guess-then-judge-fairly/README.md)**.
 
 Start from the [course front page](../README.md).

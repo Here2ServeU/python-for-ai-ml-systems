@@ -1,122 +1,80 @@
-# Lesson 1.1: Python That Runs Anywhere
+# Lesson 6: Pack It and Prove It
 
-**Stage 1: Foundations & Reproducible Python** · 25 minutes · free, on your own computer
+15 minutes · free, on your own computer
 
-> **Core idea:** Same inputs, same model. Box it, pin it, rebuild it.
+> **Core idea:** Box it, pin it, rebuild it.
 
-**Before you start:** do [START-HERE.md](../../START-HERE.md). It has the setup video and downloads the course.
-You don't need to know Python yet. You'll run a small script here, and write your own in Lesson 1.2.
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
+**Remember this?** What does the code 422 mean? *(The order breaks a rule, so it's refused.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 On Friday at 5 p.m., the code works on your laptop.
-On Monday at 9 a.m., a teammate runs the same code and gets `ModuleNotFoundError`.
-Nobody changed the code. **So what broke?**
+On Monday at 9 a.m., a teammate runs the same code and gets an error. Nobody changed the code. **So what broke?**
 
-## The three steps
+**Your station:** the last one. You **pack it**, so the whole line runs anywhere.
 
-| Step | What you do |
-|---|---|
-| **1. Box it** | Make a private `.venv` |
-| **2. Pin it** | Save exact versions in `requirements.txt` |
-| **3. Rebuild it** | Make the same box again with one command |
+```text
+write a card -> sort the cards -> read the list -> guess + check the meter -> open the counter -> [PACK IT]
+```
 
-## New words
-
-| Word | Plain words |
-|---|---|
-| **Package** | Code someone else wrote that you can use |
-| **Virtual environment** | A private box for one project's tools. Ours is a folder named `.venv` |
-| **Pin** | Lock an exact version |
-
-## Your 25 minutes
+## Your 15 minutes
 
 | Section | Time |
 |---|:-:|
-| 1. Friday vs. Monday | 4 min |
-| 2. Box It | 5 min |
-| 3. Pin It | 4 min |
-| 4. Rebuild It | 4 min |
-| 5. Lab and checkpoint | 8 min |
+| 1. Look Inside Your Box | 2 min |
+| 2. Pin It | 2 min |
+| 3. Rebuild It | 4 min |
+| 4. Hide the Keys | 1 min |
+| 5. Break it, then fix it | 2 min |
+| 6. Lab, checkpoint and ready | 4 min |
 
 ---
 
-## 1. Friday vs. Monday (4 min)
+## 1. Look Inside Your Box (2 min)
 
-Be the teammate. Run Friday's script on a computer that has never seen this project.
+You made a box in START-HERE. Now you'll see what it does. It's a folder named `.venv`, and it holds this project's
+tools, kept apart from every other project's.
 
-**Guess first:** will it work?
-
-| Mac · Linux | Windows |
-|---|---|
-| `python3 stage-1/lesson-1-1/demo/friday.py` | `python stage-1/lesson-1-1/demo/friday.py` |
-
-**You should see** a few lines that end with this one:
-
-```text
-ModuleNotFoundError: No module named 'pandas'
-```
-
-*(You see two lines about pets instead? Then pandas is already on your computer, outside any box. Keep going.)*
-
-**What it means:** the script needs a package called pandas. This Python doesn't have it.
-
-**So what broke?** The setup, not the code. There were two causes:
-
-- **Shared tools.** Every project used the same pile of packages. One change touched them all.
-- **No versions.** Nobody wrote down which packages the project needs.
-
-## 2. Box It (5 min)
-
-A virtual environment is a private box. What you install inside it stays inside it.
-
-**Try it.** Make the box, then turn it on:
-
-| Mac · Linux | Windows (PowerShell) |
-|---|---|
-| `python3 -m venv .venv` | `python -m venv .venv` |
-| `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` |
-
-**You should see:** your prompt now starts with `(.venv)`. You're inside the box.
-
-> **From now on, type `python` on every computer.** Inside the box, `python` works on Mac, Linux and Windows.
-
-**Check which Python is running:**
+**Guess first:** which folder is your Python running from?
 
 ```bash
 python -c "import sys; print(sys.prefix)"
 ```
 
-**You should see:** a path that ends in `.venv`. That's the box's own Python.
+**You should see** a path that ends in `.venv`. That's the box's own Python.
 
-**Why it works:** turning on the box tells your terminal to look inside `.venv` first.
+## New words
 
-## 3. Pin It (4 min)
+| Word | Plain words |
+|---|---|
+| **venv** | A private box for one project's tools. Its full name is virtual environment |
+| **Package** | A tool someone else wrote, like pandas |
+| **Pin** | Lock an exact version, like `pandas==3.0.5` |
 
-**Try it.** Install one package. The two equals signs ask for one exact version:
+## 2. Pin It (2 min)
+
+Tools change. If your teammate gets a newer pandas, the same code can act differently. So write down exact versions.
+
+Open [requirements.txt](../requirements.txt), in the course folder. It's the **recipe card** for your box.
+The two equals signs mean "this version, and no other".
+
+**Guess first:** will your box have more tools than the card lists?
 
 ```bash
-python -m pip install pandas==3.0.5
 python -m pip freeze
 ```
 
-**You should see:** a short list, with this line in it. The other lines are tools that pandas needs.
+**You should see** a list of every package in your box, with its version. This is one of the lines:
 
 ```text
 pandas==3.0.5
 ```
 
-`pip freeze` lists every package in the box, with its version.
+It's longer than the card, because each tool brings the smaller tools it needs.
 
-**Write it down.** In VS Code, make a new file: `my-work/requirements.txt`. Type one line in it, then save:
-
-```text
-pandas==3.0.5
-```
-
-That file is your **recipe card**. A dish tastes the same in every kitchen only if the card lists exact amounts.
-
-## 4. Rebuild It (4 min)
+## 3. Rebuild It (4 min)
 
 The box isn't precious. The recipe card is. Prove it: throw the box away, and bring it back.
 
@@ -129,98 +87,147 @@ The box isn't precious. The recipe card is. Prove it: throw the box away, and br
 | Make it | `python3 -m venv .venv` | `python -m venv .venv` |
 | Turn it on | `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` |
 
-⚠️ Check that you typed `.venv` before you press Enter. That command deletes the folder you name.
+⚠️ Check that you typed `.venv` before you press Enter. The delete command removes the folder you name.
+Did you need a special command to make your box in START-HERE, like `python3.13`? Use that one again.
 
-Now the one command that fills the box again:
+Now one command fills the box:
 
 ```bash
-python -m pip install -r my-work/requirements.txt
-python stage-1/lesson-1-1/demo/friday.py
+python -m pip install -r requirements.txt
 ```
 
-**You should see**, after some download lines:
+It takes about a minute, or longer on slow internet. Read Section 4 while it works. Then run Friday's script:
 
-<!-- run: python stage-1/lesson-1-1/demo/friday.py -->
+```bash
+python lesson-06-pack-it-and-prove-it/demo/friday.py
+```
+
+**You should see:**
+
+<!-- run: python lesson-06-pack-it-and-prove-it/demo/friday.py -->
 ```text
 pandas 3.0.5
 pets on the list: 1000
 ```
 
-**Why it works:** `-r` means "read the list". You lost nothing, because the card had everything.
+You lost nothing, because the card had everything.
+
+## 4. Hide the Keys (1 min)
+
+**The rule: keys live in environment variables, never in code, and never in Git.**
+
+A key is a password for a program. An environment variable is a labeled box that lives on your computer, outside your code.
+This course needs no keys. Look at [.env.example](../.env.example) to see how the next courses list them, with no real key inside.
 
 ---
 
 ## Break it, then fix it
 
-1. Turn the box off: `deactivate`
-2. Run the script again, the way you did in Section 1. Read the last line: `ModuleNotFoundError`.
-3. Turn the box back on, with the "Turn it on" line above.
-4. Run `python stage-1/lesson-1-1/demo/friday.py`. It works.
+Now be the teammate on Monday.
 
-Remember this one. When Python can't find a module, first look for `(.venv)` in your prompt.
+1. Turn your box off: `deactivate`
+2. Run Friday's script with the computer's own Python:
 
-## Lab (8 min)
+| Mac · Linux | Windows (PowerShell) |
+|---|---|
+| `python3 lesson-06-pack-it-and-prove-it/demo/friday.py` | `python lesson-06-pack-it-and-prove-it/demo/friday.py` |
 
-The course has its own recipe card: [requirements.txt](../../requirements.txt). It lists nine pinned packages.
-Rebuild your box from that one. Do it from memory first, then check Section 4.
+**You should see** an error that ends with this line:
 
-- [ ] Turn off the box and delete it.
-- [ ] Make a new `.venv` and turn it on.
-- [ ] Run `python -m pip install -r requirements.txt`. It can take a few minutes.
-- [ ] Keep `my-work/requirements.txt` with your own pandas line.
+```text
+ModuleNotFoundError: No module named 'pandas'
+```
+
+So what broke on Monday? The setup, not the code. The tools were in Friday's box, and Monday had no box.
+
+3. Fix it. Turn your box back on, with the "Turn it on" line in Section 3.
+
+When Python can't find a module, look for `(.venv)` in your prompt first.
+
+*(No error? Then pandas is already on your computer, outside the box. The lesson is the same.)*
+
+## Lab (4 min)
+
+Your own files need six tools. Write **their** recipe card.
+
+| Mac · Linux | Windows (PowerShell) |
+|---|---|
+| `cp lesson-06-pack-it-and-prove-it/practice/requirements.txt my-work/` | `Copy-Item lesson-06-pack-it-and-prove-it/practice/requirements.txt my-work/` |
+
+- [ ] Run `python -m pip freeze`. Find the version of each of the six tools.
+- [ ] Open `my-work/requirements.txt`. Replace each `____` with that version.
+- [ ] Try your card: `python -m pip install -r my-work/requirements.txt`
+
+**You should see** `Requirement already satisfied` for each tool. That means your card matches your box.
 
 ## Checkpoint
 
-Run the course's own check inside your rebuilt box:
-
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make check` | `python course.py check` |
+| `python course.py my-check 6` | `make my-check LESSON=6` |
 
-**You should see**, after 1 to 3 minutes, on the last line:
-
-```text
-GREEN: the course works in this box.
-```
-
-Then score your own work: `make my-check LESSON=1.1`, or `python course.py my-check 1.1`
+**You should see:**
 
 ```text
-Lesson 1.1 - Python That Runs Anywhere
+Lesson 6 - Pack It and Prove It
   Score: 3 / 3
 ```
 
+**Now the finish line for the whole course.** This runs all your work again, inside the box you rebuilt:
+
+| Mac and Windows | Shortcut, if you have `make` |
+|---|---|
+| `python course.py ready` | `make ready` |
+
+**You should see**, after up to a minute:
+
+```text
+Ready for DevOps for AI/ML Systems?
+
+  [OK]   1  store facts in boxes and print them
+  [OK]   2  make choices, and repeat with a loop
+  [OK]   3  clean data and report it
+  [OK]   4  judge two models fairly, and price a call
+  [OK]   5  serve a model with FastAPI and tests
+  [OK]   6  rebuild a box with exact versions
+
+GREEN: you're ready for DevOps for AI/ML Systems.
+```
+
+A `[TODO]` line tells you which lesson to finish.
+
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `running scripts is disabled on this system` | In PowerShell, once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Then turn the box on again |
-| `ensurepip is not available` | On Ubuntu: `sudo apt install python3-venv`. Then make the box again |
-| `No such file or directory` | You're in the wrong folder. Run `cd python-for-ai-ml-systems` |
-| `No matching distribution found` | Your Python is too old or too new for the pinned tools. Use 3.11, 3.12 or 3.13 |
+| You see | What it means | Do this |
+|---|---|---|
+| `running scripts is disabled on this system` | Windows blocks scripts at first | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then turn the box on again |
+| `No module named 'pandas'` | Your box is off, or empty | Turn it on, then run `python -m pip install -r requirements.txt` |
+| `No matching distribution found` | A version has a typo, or your Python is too new or too old | Check the card first. Then see [Wrong Python version?](../START-HERE.md#wrong-python-version) |
+| `Invalid requirement: 'pandas==____'` | A gap is still there | Replace the `____` with a version |
+| Windows can't delete `.venv` | Something is still using it | Close your other terminals, then try again |
 
 ## Self-check
 
-Answer from memory, then open the answers.
-
 1. What goes in Git: `.venv` or `requirements.txt`?
-2. Why write `==` and a version number?
+2. Where do keys live?
 
 <details><summary>Answers</summary>
 
 1. `requirements.txt`. Anyone can rebuild the box from it.
-2. So everyone gets the same version.
+2. In environment variables. Never in code, and never in Git.
 </details>
 
 ## Teach it back
 
-Explain the core idea to someone in 60 seconds. Use one real example, and one command from the lab.
-Learning with a friend? Let them type, and ask: "What would you lose if you deleted this folder?"
+Say it to someone in one sentence, in your own words. Start with: "Box it, pin it, rebuild it..."
 
 ## Your win
 
-**Your project now runs on any computer.**
-Next: write your first lines of Python. Go to **[Lesson 1.2: Playground & Setup](../lesson-1-2/README.md)**.
+**You finished. Your helper reads, guesses, answers, and runs on any computer.**
+
+One thing is still missing. The app trains the model again each time it starts, because the model is never saved.
+That's where the next course begins: **[DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems)**.
+You'll save this model, test it, and pack it so it runs anywhere.
 
 ---
 
