@@ -1,10 +1,32 @@
-# Learn Together
+# Learn together
 
-- **Time:** 118 minutes of lessons, ~10 minutes setup (`[VERIFY: timed on a fresh computer]`), and ~3 hours of hands-on practice.
-- **Accounts:** GitHub is **Account needed** only for Codespaces. Free offline path: clone locally with Python 3.11+ and Git. Service age rule: check GitHub's current terms (`https://docs.github.com/site-policy/github-terms/github-terms-of-service`, checked 2026-12-22). Anyone who does not meet a service's age rule should use the free offline path on a local computer.
-- **Cost:** Core labs are 100% free and offline. The optional live AI call in Module 3 uses your own key in `.env` and costs about $0.0014*.
-- **Safety:** Labs collect no personal data and touch only their own practice folders.
-- **How to learn together:** Sit side by side. Let the learner type every command. Take turns explaining the assembly line picture in your own words.
-- **Membership:** This course is part of the Transformed 2 Succeed membership at transformed2succeed.com/membership. Subscribe once to access all T2S courses as they are released.
+You don't need to know Python to help someone learn it. You need to ask good questions.
 
-- **Plain-language promise:** Built so a beginner — even a 12-year-old boy or girl learning alongside a parent or mentor — can follow every step without getting lost.
+- **Time:** 120 minutes of lessons, labs included. Setup is extra: the videos run about 16 minutes (Mac) and
+  28 minutes (Windows). One lesson per sitting works well.
+- **Cost:** nothing. The course makes no paid AI calls.
+- **Accounts:** none, if you use your own computer. Codespaces needs a GitHub account (**Account needed**), and GitHub
+  has its own rules about who can open one. See [its terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service).
+- **Safety:** the pets are made up. No lab asks for personal details.
+
+## How to help
+
+1. Sit side by side, and let the learner type.
+2. Before each command, ask: "What do you think will happen?"
+3. When there's an error, read the last line out loud together. Don't fix it for them.
+4. After each lesson, swap. The learner explains it to you in 60 seconds.
+
+## Two questions for each lesson
+
+| Lesson | Ask |
+|:-:|---|
+| 1.1 | What would you lose if you deleted the box? Why is that OK? |
+| 1.2 | Where have you seen a list today? What about something with labels? |
+| 2.1 | Why is a blank not the same as 0? When have you had to say "I don't know"? |
+| 2.2 | Who else could be right all year and still be useless? How would you catch them? |
+| 3.1 | What other counters stop wrong orders at the door? What would you test first? |
+
+## The membership
+
+This course is part of the T2S library. A membership opens every course as it comes out:
+[transformed2succeed.com/membership](https://www.transformed2succeed.com/membership).

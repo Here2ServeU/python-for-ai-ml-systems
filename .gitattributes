@@ -1,0 +1,6 @@
+* text=auto
+# keep the data byte for byte, so it matches DevOps for AI/ML Systems
+*.csv -text
+*.py text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf

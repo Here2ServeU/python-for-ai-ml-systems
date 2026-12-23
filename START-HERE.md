@@ -1,38 +1,55 @@
-# Start Here: Set Up Your Computer (10 Minutes)
+# Start here
 
-Before you write your first line of Python, watch the setup video for your computer. Follow along, pause when you need to, and type each step yourself.
+You do this once. It costs nothing. Setup time is not part of the lesson time.
 
-## 1. Watch your setup video (Git, Python, and VS Code)
-- **Mac:** [How To Install Git, Python and Visual Studio Code on Mac Computers](http://www.youtube.com/watch?v=8ZIiXg4XOY0) (16m 05s)
-- **Windows:** [How to Install Git, Python and Visual Studio Code on Windows Computers](http://www.youtube.com/watch?v=f091sbQSv7I) (27m 57s)
-- **Channel hub:** [youtube.com/@BuildWithEmmanuelN](https://www.youtube.com/@BuildWithEmmanuelN)
+## 1. Watch one video
 
-*(No-install option: Open this repo in **GitHub Codespaces** with a free GitHub account. Codespaces includes a free monthly limit.)*
+It shows how to install Git, Python and VS Code. Pause when you need to, and type along.
 
-## 2. Check that your tools are installed
-| Mac · Linux · Git Bash | Windows · PowerShell |
-| --- | --- |
-| `python3 --version` | `py --version` |
-| `git --version` | `git --version` |
-| `code --version` | `code --version` |
+| Your computer | Video |
+|---|---|
+| **Mac** | [Install Git, Python and VS Code on a Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) |
+| **Windows** | [Install Git, Python and VS Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) |
 
-**You should see:** a version number for each tool (`Python 3.11` or newer).
+**Can't install anything?** Use your browser instead. On this repo's GitHub page, choose **Code → Codespaces → Create**.
+You need a GitHub account, and the free plan has a monthly limit. Skip to step 3, and use the Mac · Linux commands.
 
-## 3. Turn on your safe box (`.venv`) and install packages
-| Mac · Linux · Git Bash | Windows · PowerShell |
-| --- | --- |
-| `git clone https://github.com/Here2ServeU/python-for-ai-ml-systems` | `git clone https://github.com/Here2ServeU/python-for-ai-ml-systems` |
-| `cd python-for-ai-ml-systems` | `cd python-for-ai-ml-systems` |
-| `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt` | `py -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt` |
-| `cp .env.example .env` | `Copy-Item .env.example .env` |
+## 2. Check it
 
-**You should see:** your prompt starts with `(.venv)`. Leave `OFFLINE=true` in `.env` so the core path stays free.
+Open a **new** terminal. On Windows, use PowerShell.
 
-## 4. Build the sample data and check your machine
+| Mac · Linux | Windows |
+|---|---|
+| `git version` | `git version` |
+| `python3 -V` | `python -V` |
+
+**You should see:** a version number from each one. Python should be **3.11, 3.12 or 3.13**.
+
+## 3. Get the course
+
+In Codespaces, the course is already there. Skip the first two lines.
+
 ```bash
-python3 data/make_pets.py && python3 data/make_data.py
-bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/python-for-ai-ml-systems
+cd python-for-ai-ml-systems
 ```
-*(On Windows PowerShell, use `py` instead of `python3`.)*
 
-When every line says `[OK]`, open **[Module 00](module-00/README.md)**.
+Then check your computer:
+
+| Mac · Linux | Windows |
+|---|---|
+| `python3 setup/doctor.py` | `python setup/doctor.py` |
+
+**You should see:** `[OK]` on every line. A `[FIX]` line tells you what to do.
+
+## 4. Start
+
+Open **[Lesson 1.1: Python That Runs Anywhere](stage-1/lesson-1-1/README.md)**. You'll build your box there.
+
+## Good to know
+
+- **Run every command from the course folder**, `python-for-ai-ml-systems`.
+- **`make` is a shortcut.** Windows doesn't have it, so every lesson also shows the `python` command.
+- **Stuck for 15 minutes?** Read the last line of the error, then the "Stuck?" table in your lesson.
+- **Joining late?** `python course.py catch-up 2.2` copies the finished work from the lessons before 2.2.
+  It goes in a new folder, so yours stays the same.
