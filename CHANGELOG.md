@@ -2,29 +2,32 @@
 
 ## v3.0.0 (2026-12-23)
 
-The course is now **one journey, in numbered steps**. It starts with the finished app, not with an error.
+The course now starts from zero. You need no Python, and you don't need to have used a terminal.
+It has **6 lessons and 120 minutes**: 20 + 20 + 20 + 25 + 20 + 15. Setup is outside the clock.
 
 | Before | Now |
 |---|---|
-| `START-HERE.md` | `1-start-here`: open the finished app, with your name on it |
-| Lesson 1.2 | `2-python-basics`: now 6 lessons from zero, and the pet card |
-| Lesson 1.1 | `3-box-it-up`: now after the learner has written some Python |
-| Lesson 2.1 | `4-clean-the-list`: with the cost of an AI call, from Lesson 2.2 |
-| Lesson 2.2 | `5-teach-it-to-guess` |
-| Lesson 3.1 | `6-build-your-app` |
-| Capstone, review and projects | `7-share-it` |
+| (new) | START-HERE: the Terminal Bridge, and building your box |
+| Lesson 1.2, first half | Lesson 1: Talk to the Computer |
+| Lesson 1.2, second half | Lesson 2: Decide and Repeat |
+| Lesson 2.1 (and functions, from 1.2) | Lesson 3: Recipes and Files |
+| Lesson 2.2 | Lesson 4: Guess, Then Judge Fairly |
+| Lesson 3.1 | Lesson 5: Open the Counter |
+| Lesson 1.1, and the final check from 3.1 | Lesson 6: Pack It and Prove It |
 
-- **Python from zero.** Variables, choices, lists, loops, dictionaries, functions, files and errors. The course is now
-  about 4 hours, up from 2.
-- **A 2-minute check** lets learners who know the basics skip ahead.
-- **The app has a web page.** The home page used to say `404 Not Found`.
-- **One command for every computer.** Lessons show `python course.py ...`. The `make` shortcuts still work.
-- **`python course.py`** shows your journey, and what's next. It replaces `PROGRESS.md`.
-- **Removed folders:** `module-00` to `module-03`, `stage-1` to `stage-3`, `docs`, `lab`, `projects`, `setup` and `tests`.
-  What learners need moved into the steps. The checks moved to `tools`.
-- **Scores by step:** `python course.py my-check 2` replaces `my-check 1.2`.
+- **Your name is on the screen in 3 minutes.** The box and exact versions moved to the end, when they make sense.
+- **Every lesson has one error to make and fix**, and a Stuck? table that says what each error means.
+- **New labs.** Lesson 1: invent a pet. Lesson 2: count the puppies. Lesson 4: judge a second model. Lesson 5: add a
+  field and its test. Lesson 6: write the recipe card for your own files.
+- **The Lesson 3 lab has a half-done file now.** Writing it from a blank page is the "Want more?" step.
+- **The old pet card lab**, which asks for a name and an age, is now project 6.
+- **Lesson numbers are 1 to 6** in every command, like `python course.py my-check 4`.
+- **Removed:** the old `module-00` to `module-03` redirect pages, `setup/doctor.sh` and `setup/ready.sh` (use the `python`
+  commands), and an empty test log in `docs/`.
+- **The data, the model and the scores did not change:** 1,000 pets, 27 blank ages, F1 0.455.
 
-**Already started?** Your `my-work` files still work for Steps 2 to 5. For Step 6, copy the new starter files.
+**Already started?** Your files in `my-work/` are safe. `clean_pets.py` still counts for Lesson 3. The other labs
+ask for something new, so run `python course.py my-check` to see what's left.
 
 ## v2.0.0 (2026-12-23)
 

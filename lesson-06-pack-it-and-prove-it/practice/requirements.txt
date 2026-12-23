@@ -1,0 +1,7 @@
+# Half done. Replace each ____ with the version you see in: python -m pip freeze
+pandas==____
+scikit-learn==____
+fastapi==____
+uvicorn==____
+httpx2==____
+pytest==____
