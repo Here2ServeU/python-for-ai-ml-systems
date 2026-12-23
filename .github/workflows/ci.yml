@@ -26,13 +26,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Is the computer set up?
-        run: python setup/doctor.py
+        run: python course.py doctor
       - name: Build the box, like a learner does
         run: |
           python -m venv .venv
           if [ -d .venv/Scripts ]; then echo "$PWD/.venv/Scripts" >> "$GITHUB_PATH"; else echo "$PWD/.venv/bin" >> "$GITHUB_PATH"; fi
       - run: python -m pip install -r requirements.txt
-      - name: Lessons, sample answers and graders
+      - name: Steps, sample answers and graders
         run: python course.py check
       - name: Repo gates
         run: python tools/gates.py

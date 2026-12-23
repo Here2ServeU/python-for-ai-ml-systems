@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Shelter Helper</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #12403a; color: #17302c; font: 18px/1.5 system-ui, sans-serif; padding: 32px 16px; }
+  main { max-width: 560px; margin: auto; background: #fffaf0; border-radius: 20px; padding: 32px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.15; }
+  p { margin: 8px 0 0; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  label { font-weight: 600; font-size: 16px; }
+  input, select { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: inherit;
+                  background: #fff; border: 2px solid #8aa39d; border-radius: 10px; }
+  .wide { grid-column: 1 / -1; }
+  button { grid-column: 1 / -1; padding: 14px; font: inherit; font-weight: 700; color: #17302c; background: #ffb629;
+           border: 0; border-radius: 10px; cursor: pointer; }
+  :focus-visible { outline: 3px solid #1a6b60; outline-offset: 2px; }
+  #answer { margin-top: 24px; padding: 20px; border-radius: 14px; background: #dcefe8; min-height: 148px; }
+  #answer.no { background: #fde3d3; }
+  #answer strong { display: block; font-size: 24px; line-height: 1.25; }
+  .bar { height: 14px; margin-top: 12px; background: #fff; border-radius: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #1a6b60; }
+  .built { margin-top: 24px; font-weight: 700; }
+  .note { font-size: 15px; }
+  @media (max-width: 440px) { form { grid-template-columns: 1fr; } main { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐾 Pet Shelter Helper</h1>
+  <p>Tell me about a pet. I'll guess if it finds a home soon.</p>
+  <form id="form" novalidate>
+    <label class="wide">Name <input id="name" value="Luna" maxlength="30"></label>
+    <label>Kind
+      <select id="kind"><option>cat</option><option>dog</option><option>rabbit</option><option>bird</option></select></label>
+    <label>Age in years <input id="age" type="number" step="any" value="0"></label>
+    <label>Size <select id="size"><option>small</option><option>medium</option><option>large</option></select></label>
+    <label>House-trained <select id="trained"><option>yes</option><option>no</option></select></label>
+    <button>Ask the helper</button>
+  </form>
+  <div id="answer" role="status"><strong>Your answer shows up here.</strong></div>
+  <p class="built">Built with Python by BUILDER_NAME</p>
+  <p class="note">A practice model that studied made-up pets. It's a hint, not a promise.</p>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const box = get("answer");
+  function show(title, text, good, chance) {
+    box.className = good ? "" : "no";
+    box.replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    const line = document.createElement("p");
+    line.textContent = text;
+    box.append(strong, line);
+    if (chance !== undefined) {
+      const bar = document.createElement("div"), fill = document.createElement("i");
+      bar.className = "bar";
+      fill.style.width = Math.round(chance * 100) + "%";
+      bar.append(fill);
+      box.append(bar);
+    }
+  }
+  get("form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const name = get("name").value.trim() || "This pet";
+    const pet = { age_years: get("age").value, kind: get("kind").value,
+                  size: get("size").value, house_trained: get("trained").value };
+    if (pet.age_years === "") return show("How old is " + name + "?", "Type a number, like 2. For a baby, type 0.", false);
+    try {
+      const reply = await fetch("predict", { method: "POST", headers: { "Content-Type": "application/json" },
+                                             body: JSON.stringify(pet) });
+      const data = await reply.json();
+      if (reply.status === 422) {
+        show("Please check the form.", "Age: " + data.detail[0].msg + ".", false);
+      } else if (!reply.ok || typeof data.chance !== "number") {
+        show("The helper got stuck.", "Look at the terminal. The last line says why.", false);
+      } else {
+        const percent = Math.round(data.chance * 100);
+        show(data.adopted_soon ? name + " may find a home soon!" : name + " may need extra help to find a home.",
+             "Chance of a home soon: " + percent + "%", data.adopted_soon, data.chance);
+      }
+    } catch {
+      show("The helper is closed.", "Start the app again in the terminal, then ask once more.", false);
+    }
+  });
+</script>
+</body>
+</html>

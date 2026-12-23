@@ -1,5 +1,31 @@
 # Changelog
 
+## v3.0.0 (2026-12-23)
+
+The course is now **one journey, in numbered steps**. It starts with the finished app, not with an error.
+
+| Before | Now |
+|---|---|
+| `START-HERE.md` | `1-start-here`: open the finished app, with your name on it |
+| Lesson 1.2 | `2-python-basics`: now 6 lessons from zero, and the pet card |
+| Lesson 1.1 | `3-box-it-up`: now after the learner has written some Python |
+| Lesson 2.1 | `4-clean-the-list`: with the cost of an AI call, from Lesson 2.2 |
+| Lesson 2.2 | `5-teach-it-to-guess` |
+| Lesson 3.1 | `6-build-your-app` |
+| Capstone, review and projects | `7-share-it` |
+
+- **Python from zero.** Variables, choices, lists, loops, dictionaries, functions, files and errors. The course is now
+  about 4 hours, up from 2.
+- **A 2-minute check** lets learners who know the basics skip ahead.
+- **The app has a web page.** The home page used to say `404 Not Found`.
+- **One command for every computer.** Lessons show `python course.py ...`. The `make` shortcuts still work.
+- **`python course.py`** shows your journey, and what's next. It replaces `PROGRESS.md`.
+- **Removed folders:** `module-00` to `module-03`, `stage-1` to `stage-3`, `docs`, `lab`, `projects`, `setup` and `tests`.
+  What learners need moved into the steps. The checks moved to `tools`.
+- **Scores by step:** `python course.py my-check 2` replaces `my-check 1.2`.
+
+**Already started?** Your `my-work` files still work for Steps 2 to 5. For Step 6, copy the new starter files.
+
 ## v2.0.0 (2026-12-23)
 
 The course now has **3 stages and 5 lessons**, to match the course map.

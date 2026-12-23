@@ -1,73 +1,45 @@
 # Course map
 
-**Course 2 of 12** · Foundations 2 of 4 · 120 minutes · 3 stages, 5 lessons, in sections of 3 to 5 minutes, plus a lab
+For teachers, and for anyone who wants to see the whole plan. **Learners can go straight to [Step 1](1-start-here/README.md).**
 
-## The one picture
+## The path, and what proves it
 
-The Pet Shelter Helper is an assembly line: **read the list, guess who is next, check the meter.**
+| Stage | Step | The learner makes | What proves it |
+|---|---|---|---|
+| **See it** | [1. See your app work](1-start-here/README.md) | The finished app, open with their name on it | `my-check 1` |
+| **Python from zero** | [2. Learn Python basics](2-python-basics/README.md) | Six practice files and `pet_card.py` | `my-check 2` tries pets they haven't seen |
+| **Runs anywhere** | [3. Box it up](3-box-it-up/README.md) | A rebuilt box and `requirements.txt` | `my-check 3` compares every version |
+| **Data and models** | [4. Clean the list](4-clean-the-list/README.md) | `report.json`, with every blank and bad age counted | `my-check 4` tries a list they haven't seen |
+| | [5. Teach it to guess](5-teach-it-to-guess/README.md) | `metrics.json` and `summary.md`, with F1 0.455 | `my-check 5` checks the score and the cost |
+| **Serve it** | [6. Build your app](6-build-your-app/README.md) | `app.py` and `test_app.py` | `my-check 6` breaks the app, to see if their tests notice |
+| **Milestone** | [7. Share it](7-share-it/README.md) | Something to show a friend | `ready` is green |
 
-```text
- 1.1 + 1.2            2.1                2.2                  2.2              3.1
- your box      ->  read the list  ->  guess who is next -> check the meter -> the counter
- and Python        1,000 pets         F1 0.455              cost of a call     /predict, tested
-```
+Type each one after `python course.py`, like `python course.py my-check 1`.
 
-## Stage 1: Foundations & Reproducible Python (45 min)
+## Every step has the same shape
 
-**Goal:** set up your workspace, and build a Python environment that runs anywhere.
+Big idea → what you'll have at the end → a story → new words → short parts, each with **You should see** →
+your turn → check your work → good to know → stuck? → your win → next.
 
-| Lesson | Section | Time |
-|---|---|:-:|
-| **[1.1 Python That Runs Anywhere](stage-1/lesson-1-1/README.md)** | Friday vs. Monday | 4 min |
-| | Box It | 5 min |
-| | Pin It | 4 min |
-| | Rebuild It | 4 min |
-| | Lab and checkpoint | 8 min |
-| **[1.2 Playground & Setup](stage-1/lesson-1-2/README.md)** | Set Up Your Tools | 4 min |
-| | One Pet Card | 4 min |
-| | Many Pet Cards | 5 min |
-| | Lab and checkpoint | 7 min |
+In each step's folder, `examples` holds scripts to run, and `start` holds half-done files to finish.
 
-## Stage 2: Data, Models & Evaluation (50 min)
+**The rule of this course:** every step starts with something that works. Errors come later, once the learner has had a win.
 
-**Goal:** clean real data, run a model offline, and judge its results fairly.
+## Teaching it in parts
 
-| Lesson | Section | Time |
-|---|---|:-:|
-| **[2.1 Data, Scripts & Clean Code](stage-2/lesson-2-1/README.md)** | Three File Shapes | 4 min |
-| | Clean the List | 5 min |
-| | Clean Functions | 4 min |
-| | Lab and checkpoint | 12 min |
-| **[2.2 Running & Judging a Real Model](stage-2/lesson-2-2/README.md)** | 77% Right and Useless | 4 min |
-| | Three Piles | 4 min |
-| | A Fair Score | 5 min |
-| | Check the Meter | 3 min |
-| | Lab and checkpoint | 9 min |
+| Session | Steps | Time |
+|:-:|---|:-:|
+| 1 | Setup, Step 1 and lessons 1 to 2 | About 45 min, plus setup |
+| 2 | Lessons 3 to 6 and the pet card | 90 min |
+| 3 | Steps 3 and 4 | 50 min |
+| 4 | Steps 5 to 7 | 55 min |
 
-## Stage 3: Serving, Testing & make ready (25 min)
+**Joining late?** `python course.py catch-up 5` copies the finished work from the steps before Step 5 into a new folder.
 
-**Goal:** turn your model into a tested API, and prove you are ready for DevOps.
+## What moves to later courses
 
-| Lesson | Section | Time |
-|---|---|:-:|
-| **[3.1 Serve It, Test It, make ready](stage-3/lesson-3-1/README.md)** | Open the Counter | 4 min |
-| | Refuse Bad Orders | 4 min |
-| | Test Before You Ship | 4 min |
-| | Lab and checkpoint | 13 min |
-
-## The promise, and what proves it
-
-`make ready` runs one check for each part.
-
-| The promise | Lesson | What proves it |
-|---|:-:|---|
-| Your project runs on any computer | 1.1 | You're in a box, and every version matches the list |
-| You write a clean Python script | 1.2, 2.1 | Your scripts work on pets and lists you haven't seen |
-| You run and fairly judge a real model | 2.2 | F1 0.455 on the validation pile, and the cost adds up |
-| You serve it with FastAPI and tests | 3.1 | Good orders work, bad ones get 422, and your tests catch a broken app |
-
-## Where it leads
-
-- **Next:** [DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems). It uses the same pets, the
-  same model and the same score. FastAPI gets a first look here, and goes deeper there.
-- **Later:** Chapters 01 to 05 of Zero to AI/ML Systems Engineering, and Lessons 01 and 02 of the ARK Agent Platform.
+| Topic | Where |
+|---|---|
+| Saving a model, Docker, Compose and automatic checks | [DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems) |
+| Putting an app on the internet | Cloud for AI/ML Systems (coming soon) |
+| Live AI calls | Later in the path |

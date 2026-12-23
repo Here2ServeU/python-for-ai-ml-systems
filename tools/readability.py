@@ -24,7 +24,7 @@ def syllables(word):
     return max(1, count)
 
 
-for page in [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("stage-*/lesson-*/README.md"))]:
+for page in [ROOT / "README.md", *sorted(ROOT.glob("[1-9]-*/*.md"))]:
     sentences = [re.findall(r"[A-Za-z']+", s) for s in re.split(r"[.!?:]+(?:\s|$)|\n\s*\n", prose(page.read_text(encoding="utf-8")))]
     sentences = [s for s in sentences if len(s) > 2]
     words = [w for s in sentences for w in s]

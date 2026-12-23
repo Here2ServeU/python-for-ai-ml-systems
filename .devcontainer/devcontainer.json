@@ -1,7 +1,7 @@
 {
   "name": "Python for AI/ML Systems (T2S)",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
-  "postCreateCommand": "python3 setup/doctor.py",
+  "postCreateCommand": "python3 course.py doctor",
   "customizations": {
     "vscode": {
       "extensions": ["ms-python.python"]
