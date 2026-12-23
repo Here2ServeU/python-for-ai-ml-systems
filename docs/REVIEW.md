@@ -1,22 +1,45 @@
-# Day 1 / Day 7 / Day 30 Review
+# Come back on day 1, day 7 and day 30
+
+Answer from memory. Then open the answers.
 
 ## Day 1
-1. What does `.venv` protect you from?
-2. Why do we check blank ages before training a model?
-3. What does a fixed `seed` guarantee?
-4. Why can 77%* accuracy be useless on shelter pets?
-5. What two numbers do you need to estimate an AI call's cost?
+
+1. What are the three steps that let your project run anywhere?
+2. What goes in Git: the box or the recipe card?
+3. How does a blank age arrive from a CSV?
+4. Why is a model that always says "no" 77% right?
+5. What does `422` mean?
+
+<details><summary>Answers</summary>
+
+1. Box it, pin it, rebuild it.
+2. The recipe card, `requirements.txt`.
+3. As empty text, `""`.
+4. Most pets wait, so "no" is usually right.
+5. The order broke a rule, so the app refused it.
+</details>
 
 ## Day 7
-1. Explain the 3 stations of the assembly line in 60 seconds.
-2. What is the difference between a validation set and a test set?
-3. What file hands off your Python course output to DevOps?
-4. What does `OFFLINE = True` prevent?
-5. How do you fix `ModuleNotFoundError: No module named 'pandas'`?
+
+1. When do you use a dictionary instead of a list?
+2. What are the three piles for?
+3. What do precision and recall each tell you?
+4. Which two token counts do you need for the cost of a call?
+5. Why test the bad order too?
+
+<details><summary>Answers</summary>
+
+1. When each value needs a label.
+2. Train is for studying, validation is for practice quizzes, and test is the final exam.
+3. Precision: when it says yes, how often it's right. Recall: how many real yeses it found.
+4. Tokens in and tokens out. They have different prices.
+5. Real users send bad data.
+</details>
 
 ## Day 30
-1. Rebuild the data with `make check` and verify `model/card.json`.
-2. Name one place where the assembly line picture stops being true.
-3. Explain F1 score to a friend with zero jargon.
-4. Explain why we never commit `.env` to Git.
-5. Check `COURSE_MAP.md` and name the next course in the path.
+
+1. Delete `.venv` and rebuild it without looking anything up.
+2. Write the pet card program again, from a blank file.
+3. Explain the Desert Forecaster to someone new.
+4. Add a rule to your order form, and a test for it.
+5. Run `make ready`. Is it still green?

@@ -1,6 +1,6 @@
-# Security Policy
+# Security
 
-- Never commit `.env` files, API keys, or real personal data to this repository.
-- All core labs run offline (`OFFLINE=true`) using generated sample data (`data/pets.csv` and `data/transactions.csv`).
-- Labs touch only their own practice folders and refuse to modify folders outside the repo.
-- To report a security issue, email `revnaweji@gmail.com`.
+- Never commit `.env` files, API keys or real personal data.
+- The labs run offline, on made-up pets. They write only to `my-work/`.
+- The API in Lesson 3.1 listens on your own computer only (`127.0.0.1`). It has no login, so don't put it on the internet.
+- Found a problem? Email `revnaweji@gmail.com`.

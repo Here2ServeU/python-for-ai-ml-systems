@@ -1,21 +1,23 @@
+"""Is this computer set up? Mac or Linux: python3 setup/doctor.py. Windows: python setup/doctor.py"""
+import shutil
 import sys
 from pathlib import Path
 
-def main():
-    print("Python version:", sys.version.split()[0])
-    checks = [
-        ("README.md", Path("README.md").exists()),
-        ("model/card.json", Path("model/card.json").exists()),
-        ("data/make_pets.py", Path("data/make_pets.py").exists()),
-    ]
-    ok = True
-    for name, passed in checks:
-        print(f"[{'OK' if passed else 'MISSING'}] {name}")
-        if not passed:
-            ok = False
-    if not ok:
-        sys.exit(1)
-    print("Environment check passed!")
+problems = 0
 
-if __name__ == "__main__":
-    main()
+
+def line(good, name, fix):
+    global problems
+    print(f"  [{'OK' if good else 'FIX'}] {name}")
+    if not good:
+        problems += 1
+        print(f"        {fix}")
+
+
+print("Python for AI/ML Systems - doctor\n")
+line((3, 11) <= sys.version_info[:2] <= (3, 13), f"Python {sys.version.split()[0]}",
+     "This course needs Python 3.11, 3.12 or 3.13. See START-HERE.md.")
+line(shutil.which("git") is not None, "Git", "Install Git with the setup video in START-HERE.md.")
+line(Path("data/pets.csv").exists(), "You're in the course folder", "Run: cd python-for-ai-ml-systems")
+print("\nVS Code can't be checked from here. If it opens, it's fine.")
+sys.exit("\nFix the lines above, then run this again." if problems else print("\nAll set. Open stage-1/lesson-1-1/README.md"))

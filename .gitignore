@@ -1,7 +1,12 @@
 .venv/
 .env
 __pycache__/
+.pytest_cache/
 *.pyc
 .DS_Store
 *.joblib
-.catch-up/
+data/transactions.csv
+catch-up/
+# your own work stays on your computer, so an update never touches it
+my-work/*
+!my-work/README.md
