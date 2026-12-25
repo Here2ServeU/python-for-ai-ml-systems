@@ -169,6 +169,104 @@ You can keep the other one. Open a new terminal, go to the course folder, and us
 
 Did you already make a box with the wrong one? Lesson 6, Section 3 shows how to delete it. Then turn on the new box and fill it.
 
+## Keep three Pythons on one computer
+
+**This part is optional.** You only need 3.13 for this course. Other projects may ask for 3.11 or 3.12.
+You can keep all three, because each one has its own name.
+
+### On a Mac
+
+**1. Install all three** with Homebrew:
+
+```bash
+brew install python@3.11 python@3.12 python@3.13
+```
+
+If you see `command not found: brew`, use [python.org/downloads](https://www.python.org/downloads/) instead. Run the macOS
+installer for one 3.11, one 3.12 and one 3.13 version. Some later 3.11 and 3.12 releases have no Mac installer, so choose
+one whose page lists a **macOS installer**.
+
+**2. Open a new terminal, and check them:**
+
+```bash
+python3.11 --version
+python3.12 --version
+python3.13 --version
+```
+
+**You should see:** each line shows its own number.
+
+**3. Choose one when you build a box.** Go to your project's folder first. The version you type here is the one the box keeps:
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python --version
+```
+
+**You should see:** `Python 3.13` and another number. For a project that needs 3.12, type `python3.12` in the first line instead.
+
+### On Windows
+
+**1. Install all three** in PowerShell, one line at a time:
+
+```powershell
+winget install -e --id Python.Python.3.11
+winget install -e --id Python.Python.3.12
+winget install -e --id Python.Python.3.13
+```
+
+If you see `winget is not recognized`, use [python.org/downloads](https://www.python.org/downloads/) instead. Run the Windows
+installer for one 3.11, one 3.12 and one 3.13 version. Some later 3.11 and 3.12 releases have no Windows installer, so choose
+one whose page lists a **Windows installer (64-bit)**.
+
+**2. Open a new PowerShell, and check them.** On Windows, `py` picks the version for you:
+
+```powershell
+py -3.11 --version
+py -3.12 --version
+py -3.13 --version
+```
+
+**You should see:** each line shows its own number.
+
+**3. Choose one when you build a box.** Go to your project's folder first. The version you type here is the one the box keeps:
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+python --version
+```
+
+**You should see:** `Python 3.13` and another number. For a project that needs 3.12, type `py -3.12` in the first line instead.
+Does it say `running scripts is disabled`? See [Turn on your box](#turn-on-your-box).
+
+### The simple rule
+
+| Your box | Mac | Windows (PowerShell) |
+|---|---|---|
+| **Off** | Type the full name, like `python3.13`. Plain `python3` may open a different one, like 3.14 | Type `py` and the number, like `py -3.13`. Plain `python` may open a different one, like 3.14 |
+| **On** | Type `python`. It uses the version you built the box with | Type `python`. It uses the version you built the box with |
+
+### Did you build the box with the wrong one?
+
+Is there already a `.venv` in this folder, made with 3.14? If your box is on, type `deactivate` first. Then delete it:
+
+| Mac | Windows (PowerShell) |
+|---|---|
+| `rm -rf .venv` | `Remove-Item -Recurse -Force .venv` |
+
+⚠️ Check that you typed `.venv` before you press Enter. The delete command removes the folder you name.
+
+Build it again with step 3 above. When you see `(.venv)` in your prompt, fill it and check it:
+
+```bash
+python -m pip install -r requirements.txt
+python setup/doctor.py
+```
+
+**You should see:** `[OK]` on every line from the doctor.
+
 ## Good to know
 
 - **`make` is a shortcut.** Windows doesn't have it, so every lesson shows the `python` command first.
