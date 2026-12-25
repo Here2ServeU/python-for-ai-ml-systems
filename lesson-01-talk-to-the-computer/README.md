@@ -37,7 +37,7 @@ Every helper starts small. Yours starts with one card.
 In VS Code, make a new file inside the `my-work` folder. Name it `hello.py`. Type this line, with **your** name:
 
 ```python
-print("Hello, I'm Rosa!")
+print("Hello, I'm Emmanuel!")
 ```
 
 Save it: **Cmd + S** on a Mac, **Ctrl + S** on Windows.
@@ -51,7 +51,7 @@ python my-work/hello.py
 **You should see** your own name:
 
 ```text
-Hello, I'm Rosa!
+Hello, I'm Emmanuel!
 ```
 
 You just wrote a program. `print` means "show this on the screen".
