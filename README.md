@@ -88,7 +88,7 @@ This is **course 2 of 12**, and foundation 2 of 4:
 | 1 | [Linux for AI/ML Systems](https://github.com/Here2ServeU/linux-for-ai-ml-systems) | The terminal, files and programs |
 | **2** | **Python for AI/ML Systems** | **You are here** |
 | 3 | [DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems) | Save this same model, test it and pack it |
-| 4 | Cloud for AI/ML Systems | Coming soon |
+| 4 | [Cloud for AI/ML Systems](https://github.com/Here2ServeU/cloud-for-ai-ml-systems) | Put it on a real computer in the cloud, safely |
 
 It leads to Chapters 01 to 05 of [Zero to AI/ML Systems Engineering](https://github.com/Here2ServeU/zero-2-ai-systems-engineer),
 and to Lessons 01 and 02 of the ARK Agent Platform.
