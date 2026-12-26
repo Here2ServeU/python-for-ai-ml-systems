@@ -191,6 +191,14 @@ def test_projects_match_their_checks(desk):
     assert "twice: True" in shown["seed_checker"].stdout and "False" in shown["seed_checker"].stdout
 
 
+@pytest.mark.parametrize("folder", ["lesson-05-open-the-counter/demo", "solutions/lesson-05-open-the-counter"])
+def test_the_plain_address_leads_to_the_test_page(folder):
+    script = ("from app import app; from fastapi.testclient import TestClient; "
+              "reply = TestClient(app).get('/'); print(reply.status_code, reply.url.path, list(app.openapi()['paths']))")
+    done = run(["-c", f"import sys; sys.path.insert(0, {folder!r}); {script}"], ROOT)
+    assert done.stdout.strip() == "200 /docs ['/predict']", done.stderr
+
+
 def test_the_counter_answers_a_real_customer():
     """Start the demo on a free port, and run ask.py against it."""
     with socket.socket() as spare:

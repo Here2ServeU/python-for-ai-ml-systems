@@ -3,6 +3,7 @@ from typing import Literal
 
 import pandas as pd
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -31,6 +32,12 @@ def chance_adopted_soon(pet):
 
 
 app = FastAPI(title="Pet Shelter Helper")
+
+
+@app.get("/", include_in_schema=False)
+def front_door():
+    """The plain address has no page of its own, so send visitors to the test page."""
+    return RedirectResponse("/docs")
 
 
 class Pet(BaseModel):

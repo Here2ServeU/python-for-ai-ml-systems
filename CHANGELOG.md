@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Lesson 5: the plain address works now.** `http://127.0.0.1:8000` used to say `Not Found`. It now sends you to the
+  `/docs` test page. Section 1 has three clear steps, and the Stuck? table covers more errors.
+
 ## v3.0.0 (2026-12-23)
 
 The course now starts from zero. You need no Python, and you don't need to have used a terminal.

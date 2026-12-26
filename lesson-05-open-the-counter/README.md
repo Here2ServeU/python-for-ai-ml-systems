@@ -47,7 +47,7 @@ def predict(pet: Pet):
 It's a function, like the ones in Lesson 3. The line above it says: "When an order comes to the `/predict` door, use
 this recipe."
 
-**Start it.** It keeps running, so this terminal stays busy:
+**Step 1: start the counter.** Copy this whole line into your terminal, and press Enter:
 
 ```bash
 python -m uvicorn app:app --app-dir lesson-05-open-the-counter/demo --port 8000
@@ -59,10 +59,26 @@ python -m uvicorn app:app --app-dir lesson-05-open-the-counter/demo --port 8000
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
+Does it look stuck? It isn't. The counter is open, and it's waiting for orders. **Leave this terminal alone.**
+
 `uvicorn` keeps the counter open. `127.0.0.1` means "this computer", so nobody else can reach it.
 
-**Place an order.** Open <http://127.0.0.1:8000/docs> in your browser. FastAPI built this test page for you.
-Don't forget `/docs`. The plain address says `Not Found`, because this counter has no front page.
+**Step 2: open the test page.** Go to your browser, and open this address:
+
+**<http://127.0.0.1:8000/docs>**
+
+**You should see** a page called **Pet Shelter Helper**, with one green bar: **POST /predict**. FastAPI built this page for you.
+
+| Address | What's there |
+|---|---|
+| `http://127.0.0.1:8000` | The front door. It sends you to `/docs` |
+| `http://127.0.0.1:8000/docs` | The test page. **You work here** |
+| `http://127.0.0.1:8000/predict` | The order window. It takes orders, but it has no page to look at |
+
+**Do you see `{"detail":"Not Found"}`?** Your counter works. You're just at a door that doesn't exist.
+Add `/docs` to the end of the address.
+
+**Step 3: place an order.**
 
 1. Click **POST /predict**, then **Try it out**.
 2. Delete what's in the box, and paste this kitten:
@@ -118,7 +134,7 @@ You don't have to know how `class` works yet. Read it as "here's a form, and her
 
 Send a bad order on purpose.
 
-1. Go back to the test page. The counter should still be open.
+1. Go back to the test page, <http://127.0.0.1:8000/docs>. The counter should still be open.
 2. Change the age to `-5`. **Guess first:** will it answer, crash or refuse? Click **Execute**.
 
 **You should see** the code **422**, and this message inside the response:
@@ -247,8 +263,11 @@ It also tests your tests. They must pass on your app, and fail on a broken one.
 
 | You see | What it means | Do this |
 |---|---|---|
-| `address already in use` | A counter is still open somewhere | Press **Ctrl + C** there, or use `--port 8001` |
-| `{"detail":"Not Found"}` | You're at a door that doesn't exist | Add `/docs` to the address in your browser |
+| `{"detail":"Not Found"}` in the browser | The counter works, but that door doesn't exist | Open <http://127.0.0.1:8000/docs> |
+| `{"detail":"Method Not Allowed"}` in the browser | You opened `/predict`. It takes orders, not visits | Open <http://127.0.0.1:8000/docs> |
+| The browser says it can't connect | The counter is closed | Run the Step 1 command again, and leave that terminal open |
+| `address already in use` | A counter is still open somewhere | Press **Ctrl + C** there. Or use `--port 8001`, and open <http://127.0.0.1:8001/docs> |
+| `Could not import module "app"` | You're in the wrong folder | Run it from the course folder, `python-for-ai-ml-systems` |
 | `No module named 'fastapi'` | Your box is off in this terminal | [Turn on your box](../START-HERE.md#turn-on-your-box) |
 | `NameError: name '____' is not defined` | A gap is still there | Look in both files for `____` |
 | `NameError: name 'name' is not defined` | The name is on the form, not in its own box | Gap 2 in the app is `pet.name` |
