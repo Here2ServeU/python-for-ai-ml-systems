@@ -37,16 +37,6 @@ write a card -> sort the cards -> read the list -> guess + check the meter -> [O
 
 An **API** is a counter for programs: one order in, one answer out. **FastAPI** is the tool that builds it.
 
-```python
-@app.post("/predict")
-def predict(pet: Pet):
-    chance = chance_adopted_soon(pet.model_dump())
-    return {"adopted_soon": chance >= 0.5, "chance": chance}
-```
-
-It's a function, like the ones in Lesson 3. The line above it says: "When an order comes to the `/predict` door, use
-this recipe."
-
 **Step 1: start the counter.** Copy this whole line into your terminal, and press Enter:
 
 ```bash
@@ -100,6 +90,20 @@ Add `/docs` to the end of the address.
 
 The model gives this kitten a chance of 0.844. (1 would be certain.)
 
+**Now look at the code that did it.** It's at the bottom of `lesson-05-open-the-counter/demo/app.py`:
+
+```python
+@app.post("/predict")
+def predict(pet: Pet):
+    chance = chance_adopted_soon(pet.model_dump())
+    return {"adopted_soon": chance >= 0.5, "chance": chance}
+```
+
+It's a function, like the ones in Lesson 3. The line above it says: "When an order comes to the `/predict` door, use
+this recipe."
+
+`pet.model_dump()` turns the order form into a dictionary, like the ones you know. The last line sends the answer back.
+
 ## New words
 
 | Word | Plain words |
@@ -130,12 +134,17 @@ You don't have to know how `class` works yet. Read it as "here's a form, and her
 
 ---
 
-## Break it, then fix it
+## Break it, then fix it (section 3, 2 min)
 
-Send a bad order on purpose.
+Send a bad order on purpose. Every answer comes with a code:
+
+| Code | In plain words |
+|:-:|---|
+| `200` | "OK, here's your answer" |
+| `422` | "I can read your order, but it breaks a rule" |
 
 1. Go back to the test page, <http://127.0.0.1:8000/docs>. The counter should still be open.
-2. Change the age to `-5`. **Guess first:** will it answer, crash or refuse? Click **Execute**.
+2. Change the age to `-5`. **Guess first:** which code will you see, `200` or `422`? Click **Execute**.
 
 **You should see** the code **422**, and this message inside the response:
 
@@ -143,15 +152,12 @@ Send a bad order on purpose.
 Input should be greater than or equal to 0
 ```
 
-| Code | In plain words |
-|:-:|---|
-| `200` | "OK, here's your answer" |
-| `422` | "I can read your order, but it breaks a rule" |
-
 Read the message, and fix the order: change the age back to `0`, and click **Execute**. You're back to `200`.
 The model never saw the bad order. The form stopped it at the door.
 
 Now close the counter. Go to its terminal, and press **Ctrl + C** (on a Mac too).
+
+**You should see** your normal prompt again. The counter is closed.
 
 <details><summary>Send the same orders from a script (optional)</summary>
 
